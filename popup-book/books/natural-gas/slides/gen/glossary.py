@@ -255,7 +255,7 @@ def main():
         if m and sid not in bk and not m.group(1).startswith('專有名詞'):
             bk[sid] = m.group(1)
         lines = terms(sid, visible(h))
-        note = '專有名詞\n' + '\n'.join(html.escape(x, quote=False) for x in lines) if lines else ''
+        note = '專有名詞<br>' + '<br>'.join(html.escape(x, quote=False) for x in lines) if lines else ''
         new = f'<aside>{note}</aside>' if note else ''
         if m:
             h = h[:m.start()] + new + h[m.end():]
