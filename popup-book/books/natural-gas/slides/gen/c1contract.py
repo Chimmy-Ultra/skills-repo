@@ -28,20 +28,18 @@ labs=[(xs[0]-50,'Years earlier','Listed, years before delivery. Little trading a
 L=''.join(f'<p class="tll {"amb" if i==2 else "h"}" style="left:{x}px;top:{y+26}px;width:320px">{a}</p><p class="tll" style="left:{x}px;top:{y+58}px;width:320px">{b}</p>' for i,(x,a,b) in enumerate(labs))
 L+=f'<p class="tll h" style="left:40px;top:0px;width:900px">Example: the life of the February 2022 contract</p>'
 L+=f'<div class="tlf" style="left:{xs[2]-50}px;top:{y+172}px">{S[7]}</div>'
-html=f'''<section id="c1-contract2">
+html=f'''<section id="c1-contract">
 <p class="eyebrow">Chapter 1 · The Molecule</p>
 <h2 class="title">One futures contract, step by step</h2>
-<p class="tag">New version · waiting for your OK</p>
 <p class="goal">Goal: know what one NYMEX Henry Hub contract holds, what it is worth, and when it ends.</p>
 <div class="steps">{cards}</div>
 <div class="tl">{"".join(tl)}{L}</div>
 <div class="foot"><p>Natural Gas · 1 The Molecule</p><p class="pg"></p></div>
-<aside>Draft replacement for the previous slide (“The benchmark: NYMEX Henry Hub futures”), drawn as step cards with typeset formulas. Sources: CME Group, Henry Hub Natural Gas futures contract specifications: 10,000 MMBtu; price in U.S. dollars and cents per MMBtu; minimum fluctuation $0.001 per MMBtu = $10; trading terminates three business days prior to the first calendar day of the delivery month; physical delivery at Henry Hub. Kentucky Public Service Commission training material on the NYMEX natural gas contract: deliveries as uniform as possible on an hourly and daily rate of flow during the delivery month. Example dates: Databento NYMEX NG data, last trading day of the January 2022 contract 29 December 2021 and of the February 2022 contract 27 January 2022. EIA NYMEX contract 1 settlement on 27 January 2022: $6.265 per MMBtu. Arithmetic: 10,000 × 3.250 = 32,500; 10,000 × 0.10 = 1,000; 10,000 × 0.001 = 10; 10,000 × 6.265 = 62,650.</aside>
+<aside>Sources: CME Group, Henry Hub Natural Gas futures contract specifications: 10,000 MMBtu; price in U.S. dollars and cents per MMBtu; minimum fluctuation $0.001 per MMBtu = $10; trading terminates three business days prior to the first calendar day of the delivery month; physical delivery at Henry Hub. Kentucky Public Service Commission training material on the NYMEX natural gas contract: deliveries as uniform as possible on an hourly and daily rate of flow during the delivery month. Example dates: Databento NYMEX NG data, last trading day of the January 2022 contract 29 December 2021 and of the February 2022 contract 27 January 2022. EIA NYMEX contract 1 settlement on 27 January 2022: $6.265 per MMBtu. Arithmetic: 10,000 × 3.250 = 32,500; 10,000 × 0.10 = 1,000; 10,000 × 0.001 = 10; 10,000 × 6.265 = 62,650.</aside>
 </section>
 '''
-open(f'{ROOT}/slides/c1-contract2.html','w').write(html)
+open(f'{ROOT}/slides/c1-contract.html','w').write(html)
 d=json.load(open(f'{ROOT}/deck.json'))
-o=[x for x in d['order'] if x!='c1-contract2']; i=o.index('c1-contract')+1
-d['order']=o[:i]+['c1-contract2']+o[i:]
+d['order']=[x for x in d['order'] if x!='c1-contract2']
 json.dump(d,open(f'{ROOT}/deck.json','w'),ensure_ascii=False,indent=1)
 print('ok', len(html))
