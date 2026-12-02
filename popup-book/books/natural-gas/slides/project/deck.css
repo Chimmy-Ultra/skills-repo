@@ -197,3 +197,9 @@ h1,h2,h3{ font-family:'Space Grotesk', Arial, sans-serif; color:var(--ink); }
 .tll.h{ font-weight:600; color:var(--ink); }
 .tll.amb{ color:var(--amber-dk); font-weight:600; }
 .tlf{ position:absolute; color:var(--ink); }
+.mini{ position:relative; width:362px; height:240px; }
+.ml{ position:absolute; font-size:24px; line-height:1.15; color:var(--ink); }
+.ml.c{ text-align:center; }
+.ml.m{ color:var(--muted); }
+.ml.a{ color:var(--amber-dk); font-weight:600; }
+.ml.w{ color:#F3F5F7; }

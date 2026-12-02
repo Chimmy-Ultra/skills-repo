@@ -38,3 +38,6 @@ How it is built:
 - Write TeX, run `node gen/tex2svg.js` (MathJax 3, `mathjax-full`), which returns one `<svg>` per formula: glyphs as paths, `aria-label` = the formula in words, `width`/`height` equal to the `viewBox` (a Slides rule), a `scale()` group inside. Prefix the MathJax ids per formula so several formulas on one slide do not share ids.
 - No `<text>` inside an svg (fonts never load there); labels are `<p>` pinned over it, at most 24 pinned children per `<div>`; each svg ≤ 52 KB.
 - What does not carry over from the chat version: KaTeX (no scripts), tapping a card to ask about that step, sliders (SVG2), live numerics (SVG3) and three.js (SVG4). A small `<x-embed>` (≤ 16 KB, no network) is the only way to add interaction.
+
+### Correction (3 December 2026)
+He looked at the approved step-card slide and asked "where is the SVG?". Typeset formulas inside text cards do not count. In his SVG style, each step needs a drawing that carries the explanation: the even daily flow of one month, the straight value line with the point marked, the slope triangle for ΔF → ΔV, the calendar that counts back business days past the weekend. Labels are `<p>` pinned on the drawing. Draft: `project/slides/c1-contract-svg.html` (copy in `examples/svg-step-cards-contract.html`, generator `gen/c1contract_svg.py`), waiting for his OK.
