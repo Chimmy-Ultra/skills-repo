@@ -18,6 +18,9 @@
   "outline",
   "ch1",
   "c1-methane",
+  "c1-origin",
+  "c1-well",
+  "c1-chain",
   "c1-units",
   "c1-moving",
   "c1-henryhub",
@@ -85,7 +88,7 @@
    "start": "cover"
   },
   "s1": {
-   "description": "Chapter 1, The Molecule: what natural gas is, how it is measured, why it is hard to move, and where the benchmark price is set.",
+   "description": "Chapter 1, The Molecule: what natural gas is, where it comes from, how a well is drilled and fractured, how gas travels from the well to the burner, how it is measured, why it is hard to move, and where the benchmark price is set.",
    "start": "ch1"
   },
   "s2": {

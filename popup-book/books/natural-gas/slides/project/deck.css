@@ -163,3 +163,22 @@ h1,h2,h3{ font-family:'Space Grotesk', Arial, sans-serif; color:var(--ink); }
 .mr.nxt .mb{ background:var(--amber); color:var(--night); }
 .mr.nxt .mn{ color:var(--ink); font-weight:600; }
 .mq{ font-size:24px; line-height:1.3; color:var(--body); padding:2px 12px 4px 74px; }
+/* chapter 1: from rock to burner */
+.txt.w8{ width:840px; }
+.txt.w8 p, .txt.w8 li{ font-size:26px; line-height:1.4; }
+.bp{ position:relative; width:760px; background:var(--night); border-radius:6px; }
+.bp svg{ display:block; }
+.bpl{ position:absolute; font-size:24px; line-height:1.2; color:var(--ice); }
+.bpl.amb{ color:var(--amber); font-weight:600; }
+.bpl.r{ text-align:right; }
+.chain{ display:flex; flex-direction:column; gap:18px; margin-top:36px; }
+.crow{ display:flex; gap:12px; align-items:stretch; }
+.cn{ width:374px; box-sizing:border-box; background:var(--paper2); border-top:6px solid var(--blue); padding:14px 18px; display:flex; flex-direction:column; gap:6px; }
+.cn.end{ border-top-color:var(--amber); }
+.cn.why{ background:var(--night); border-top-color:var(--amber); }
+.cnt{ font-size:28px; font-weight:600; line-height:1.2; color:var(--ink); }
+.cnx{ font-size:24px; line-height:1.35; color:var(--body); }
+.cn.why .cnt{ color:var(--amber); }
+.cn.why .cnx{ color:#F3F5F7; }
+.carr{ width:32px; height:32px; align-self:center; background:var(--rule); }
+.chain .credit{ margin-top:4px; }

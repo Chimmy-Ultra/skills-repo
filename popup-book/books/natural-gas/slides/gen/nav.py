@@ -2,7 +2,7 @@
 import json, html as H
 ROOT='/home/claude/natgas-deck/project'
 NAMES={1:'The Molecule',2:'Supply',3:'Demand',4:'Storage',5:'The Curve',6:'Basis and the World',7:'Weather and Volatility',8:'Episodes',9:'Who Trades It'}
-Q={1:'What is traded, in what unit, and where?',
+Q={1:'What is natural gas, how is it produced, and where is it priced?',
    2:'Where does the gas come from, and how fast can it change?',
    3:'Who burns the gas, and when?',
    4:'Where does the gap between summer and winter go?',
@@ -14,9 +14,9 @@ Q={1:'What is traded, in what unit, and where?',
 PARTS=[('I · The physical market',[1,2,3,4]),('II · From storage to price',[5,6,7]),('III · The market in action',[8,9])]
 
 RECAP={
-1:[('The market prices energy, not volume.','Prices are quoted in dollars per MMBtu. One futures contract is 10,000 MMBtu, so a 10-cent move is $1,000.'),
-   ('Gas is hard to move.','It travels in large amounts only by pipeline or as LNG. So its price can differ a lot between two places and between two seasons.'),
-   ('Henry Hub is the benchmark.','NYMEX futures deliver gas there, and prices at other places are quoted as a difference to it, the basis.')],
+1:[('Natural gas is methane made from life buried long ago.','Heat and pressure turned buried plants and animals into gas over millions of years. Most U.S. gas now comes from shale and tight rock, which must be fractured before it flows.'),
+   ('Getting gas to a burner takes a chain of fixed-size links.','Well, gathering line, processing plant, pipeline, storage or export, local mains. When one link is full, gas backs up behind it, and the local price splits from Henry Hub.'),
+   ('Henry Hub is the benchmark, priced by energy.','NYMEX futures deliver gas at Henry Hub. One contract is 10,000 MMBtu, so a 10-cent move is $1,000.')],
 2:[('Shale made the United States the largest producer.','Dry gas output rose from 49.5 Bcf/d in 2005 to 108.3 Bcf/d in 2025. Shale gave about 82% of it.'),
    ('Three regions react in three ways.','Appalachia is limited by pipelines, Permian gas follows the oil price, and Haynesville drilling follows the gas price.'),
    ('Supply answers the price only after months.','A new well takes months to drill and connect, and fewer rigs no longer mean less gas.')],
