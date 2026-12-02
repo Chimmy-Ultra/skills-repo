@@ -94,3 +94,6 @@ open(f'{ROOT}/slides/outline.html','w').write(outline)
 for ch in range(1,9): open(f'{ROOT}/slides/c{ch}-recap.html','w').write(recap(ch))
 json.dump(d,open(f'{ROOT}/deck.json','w'),ensure_ascii=False,indent=1)
 print(len(new),'slides; chapter pages',page)
+
+import glossary
+glossary.main()
