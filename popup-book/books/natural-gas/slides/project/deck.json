@@ -1,1 +1,135 @@
-{"v":5,"createdOnFiles":{"v":1,"at":"2026-11-30T19:10:24Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"Natural Gas: How the Price Is Made","cover":"cover","order":["cover","ch1","c1-methane","c1-units","c1-moving","c1-henryhub","c1-contract","c1-history","ch2","c2-growth","c2-shale","c2-basins","c2-associated","c2-rigs","ch3","c3-uses","c3-season","c3-hdd","c3-power","c3-lng","ch4","c4-types","c4-cycle","c4-report","c4-math","c4-price","ch5","c5-shape","c5-carry","c5-hj","c5-vol","c5-roll","ch6","c6-basis","c6-world","c6-lngmath","c6-capacity","ch7","c7-forecast","c7-season","c7-daily","c7-tails","ch8","c8-map","c8-amaranth","c8-2018","c8-uri","c8-freeport","c8-fern","ch9","c9-players","c9-cot","c9-ways","c9-week","c9-end"],"sections":{"s0":{"description":"Cover: a study deck in nine chapters on how natural gas gets its price.","start":"cover"},"s1":{"description":"Chapter 1, The Molecule: what natural gas is, how it is measured, why it is hard to move, and where the benchmark price is set.","start":"ch1"},"s2":{"description":"Chapter 2, Supply: shale, the three big producing regions, associated gas from the Permian, and why supply reacts to price only after months.","start":"ch2"},"s3":{"description":"Chapter 3, Demand: who uses the gas, the winter and summer peaks, degree days, power plants and LNG exports.","start":"ch3"},"s4":{"description":"Chapter 4, Storage: the three kinds of underground storage, the yearly fill-and-draw cycle, the Thursday report, winter arithmetic, and how storage relates to price.","start":"ch4"},"s5":{"description":"Chapter 5, The Curve: the winter hump, the storage trade, the March–April spread, volatility along the curve, and rolling.","start":"ch5"},"s6":{"description":"Chapter 6, Basis and the World: local prices and pipelines, the three world prices, LNG contract pricing and the 2026 export picture.","start":"ch6"},"s7":{"description":"Chapter 7, Weather and Volatility: forecasts move prices, volatility by season, daily moves and fat tails, winter spikes","start":"ch7"},"s8":{"description":"Chapter 8, Episodes: Amaranth 2006, November 2018, Uri 2021, Freeport 2022, Fern 2026","start":"ch8"},"s9":{"description":"Chapter 9, Who Trades It: trader groups, the fund position, three ways to trade, the weekly calendar, summary","start":"ch9"}},"faces":{"space-grotesk":{"family":"Space Grotesk","href":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"},"inter":{"family":"Inter","href":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"}},"designSystems":[]}
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-30T19:10:24Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Natural Gas: How the Price Is Made",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "outline",
+  "ch1",
+  "c1-methane",
+  "c1-units",
+  "c1-moving",
+  "c1-henryhub",
+  "c1-contract",
+  "c1-history",
+  "c1-recap",
+  "ch2",
+  "c2-growth",
+  "c2-shale",
+  "c2-basins",
+  "c2-associated",
+  "c2-rigs",
+  "c2-recap",
+  "ch3",
+  "c3-uses",
+  "c3-season",
+  "c3-hdd",
+  "c3-power",
+  "c3-lng",
+  "c3-recap",
+  "ch4",
+  "c4-types",
+  "c4-cycle",
+  "c4-report",
+  "c4-math",
+  "c4-price",
+  "c4-recap",
+  "ch5",
+  "c5-shape",
+  "c5-carry",
+  "c5-hj",
+  "c5-vol",
+  "c5-roll",
+  "c5-recap",
+  "ch6",
+  "c6-basis",
+  "c6-world",
+  "c6-lngmath",
+  "c6-capacity",
+  "c6-recap",
+  "ch7",
+  "c7-forecast",
+  "c7-season",
+  "c7-daily",
+  "c7-tails",
+  "c7-recap",
+  "ch8",
+  "c8-map",
+  "c8-amaranth",
+  "c8-2018",
+  "c8-uri",
+  "c8-freeport",
+  "c8-fern",
+  "c8-recap",
+  "ch9",
+  "c9-players",
+  "c9-cot",
+  "c9-ways",
+  "c9-week",
+  "c9-end"
+ ],
+ "sections": {
+  "s0": {
+   "description": "Cover and outline: one central question and the nine chapters that answer it.",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "Chapter 1, The Molecule: what natural gas is, how it is measured, why it is hard to move, and where the benchmark price is set.",
+   "start": "ch1"
+  },
+  "s2": {
+   "description": "Chapter 2, Supply: shale, the three big producing regions, associated gas from the Permian, and why supply reacts to price only after months.",
+   "start": "ch2"
+  },
+  "s3": {
+   "description": "Chapter 3, Demand: who uses the gas, the winter and summer peaks, degree days, power plants and LNG exports.",
+   "start": "ch3"
+  },
+  "s4": {
+   "description": "Chapter 4, Storage: the three kinds of underground storage, the yearly fill-and-draw cycle, the Thursday report, winter arithmetic, and how storage relates to price.",
+   "start": "ch4"
+  },
+  "s5": {
+   "description": "Chapter 5, The Curve: the winter hump, the storage trade, the March–April spread, volatility along the curve, and rolling.",
+   "start": "ch5"
+  },
+  "s6": {
+   "description": "Chapter 6, Basis and the World: local prices and pipelines, the three world prices, LNG contract pricing and the 2026 export picture.",
+   "start": "ch6"
+  },
+  "s7": {
+   "description": "Chapter 7, Weather and Volatility: forecasts move prices, volatility by season, daily moves and fat tails, winter spikes",
+   "start": "ch7"
+  },
+  "s8": {
+   "description": "Chapter 8, Episodes: Amaranth 2006, November 2018, Uri 2021, Freeport 2022, Fern 2026",
+   "start": "ch8"
+  },
+  "s9": {
+   "description": "Chapter 9, Who Trades It: trader groups, the fund position, three ways to trade, the weekly calendar, summary",
+   "start": "ch9"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

@@ -126,3 +126,40 @@ h1,h2,h3{ font-family:'Space Grotesk', Arial, sans-serif; color:var(--ink); }
 .dbv{ width:130px; font-size:24px; font-weight:600; color:var(--ink); }
 .dbax{ display:flex; gap:14px; }
 .dbax p{ font-size:24px; color:var(--muted); }
+/* outline */
+.ql{ background:var(--night); padding:22px 32px; margin-top:28px; display:flex; gap:28px; align-items:center; }
+.qk{ width:230px; font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--amber); }
+.qt{ width:1340px; font-size:34px; line-height:1.3; font-weight:500; color:#F3F5F7; }
+.parts{ display:flex; gap:20px; margin-top:28px; align-items:flex-start; }
+.part{ width:500px; display:flex; flex-direction:column; gap:12px; }
+.parth{ font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--amber-dk); border-bottom:4px solid var(--blue); padding-bottom:6px; }
+.chc{ display:flex; gap:16px; background:var(--paper2); padding:12px 18px; align-items:flex-start; }
+.chn{ width:40px; font-family:'Space Grotesk', Arial, sans-serif; font-size:40px; font-weight:600; line-height:1; color:var(--blue); }
+.chb{ width:408px; display:flex; flex-direction:column; gap:2px; }
+.chh{ display:flex; justify-content:space-between; align-items:baseline; }
+.chname{ font-size:28px; font-weight:600; line-height:1.2; color:var(--ink); }
+.chpg{ font-size:24px; color:var(--muted); }
+.chq{ font-size:24px; line-height:1.3; color:var(--body); }
+.parr{ width:32px; height:32px; margin-top:200px; background:var(--rule); }
+/* chapter recap */
+.recap{ display:flex; gap:64px; margin-top:40px; }
+.rk{ width:1060px; display:flex; flex-direction:column; gap:30px; }
+.rki{ display:flex; gap:28px; align-items:flex-start; }
+.rkn{ width:60px; font-family:'Space Grotesk', Arial, sans-serif; font-size:72px; font-weight:600; line-height:0.9; color:var(--amber); }
+.rkb{ width:972px; display:flex; flex-direction:column; gap:6px; }
+.rkt{ font-size:32px; font-weight:600; line-height:1.25; color:var(--ink); }
+.rkx{ font-size:26px; line-height:1.4; color:var(--body); }
+.map{ width:540px; display:flex; flex-direction:column; gap:6px; }
+.maph{ font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--amber-dk); margin-bottom:6px; }
+.mr{ display:flex; gap:16px; align-items:center; padding:5px 12px; }
+.mb{ width:40px; height:40px; line-height:40px; text-align:center; font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:600; background:var(--paper2); color:var(--muted); }
+.mn{ width:440px; font-size:24px; color:var(--muted); }
+.mr.done .mb{ background:var(--ice); color:var(--blue); }
+.mr.done .mn{ color:var(--body); }
+.mr.cur{ background:var(--blue); }
+.mr.cur .mb{ background:var(--amber); color:var(--night); }
+.mr.cur .mn{ color:#F3F5F7; font-weight:600; }
+.mr.nxt{ background:#F6E7CF; border-left:6px solid var(--amber); }
+.mr.nxt .mb{ background:var(--amber); color:var(--night); }
+.mr.nxt .mn{ color:var(--ink); font-weight:600; }
+.mq{ font-size:24px; line-height:1.3; color:var(--body); padding:2px 12px 4px 74px; }
