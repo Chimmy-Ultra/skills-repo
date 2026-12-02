@@ -26,3 +26,15 @@ Collected while Chimmy reviewed the deck on 2 December 2026. To be turned into a
 4. Core outcomes get multi-slide worked examples with real data.
 5. Outline after the cover; recap with a "where you are" map after each chapter.
 6. Before delivery: render every slide, check weights against the budget, check every slide has its "why", and run the lecture-audit student read against the outcome questions.
+
+## SVG demo: step cards on a slide (approved 2 December 2026)
+Slide 11, "One futures contract, step by step" (`project/slides/c1-contract.html`; copy in `examples/step-card-contract.html`; generator `gen/c1contract.py`). He approved it to replace the table version. It is the SVG1 pattern from his SVG skill, adapted to Slides:
+- One goal line under the title.
+- Numbered step cards in a row. Each card: number + bold title, one or more LaTeX formulas, then one to three short sentences that say what the line means. New symbols are defined on first use (F, V, Δ, D₁).
+- A mini-diagram with a real, dated example under the cards (here: the life of the February 2022 contract, with its final settlement and the value of one contract).
+- Text in English (the deck's language), not Traditional Chinese.
+
+How it is built:
+- Write TeX, run `node gen/tex2svg.js` (MathJax 3, `mathjax-full`), which returns one `<svg>` per formula: glyphs as paths, `aria-label` = the formula in words, `width`/`height` equal to the `viewBox` (a Slides rule), a `scale()` group inside. Prefix the MathJax ids per formula so several formulas on one slide do not share ids.
+- No `<text>` inside an svg (fonts never load there); labels are `<p>` pinned over it, at most 24 pinned children per `<div>`; each svg ≤ 52 KB.
+- What does not carry over from the chat version: KaTeX (no scripts), tapping a card to ask about that step, sliders (SVG2), live numerics (SVG3) and three.js (SVG4). A small `<x-embed>` (≤ 16 KB, no network) is the only way to add interaction.
