@@ -1,0 +1,60 @@
+你要替一份繁體中文的教學投影片撰寫內容，主題是「瘦肉豬期貨」。讀者是一位物理碩士生，做期貨兩年，沒有畜牧背景。他想徹底理解這個商品，從動物本身一路理解到期貨價格，並且感受這個商品在結構上的美。
+
+這一次請寫 第 8 章。下面有一份我已經查證過的「事實清單」，請只根據這份清單來寫。
+
+## 格式
+每章寫 3 頁。章的標題用 `## 第 N 章　章名`，章標題下面先寫一行 `本章要回答：`，後面接一句問句。
+每一頁依序寫這五項：
+1. `### 頁標題`：一個簡短的主題。
+2. `內文：` 3 到 5 句完整的句子，合計大約 90 到 150 個中文字。一頁只講一個概念。
+3. `圖：` 用一到兩句話描述最適合這一頁的圖、圖表或示意圖。資料圖表只能畫清單裡有的數字，寫清楚橫軸和縱軸各是什麼。不要用雙軸圖。
+4. `術語：` 這一頁出現的英文術語，每個一行，寫成「- 英文｜美式 IPA 音標｜詞性｜中文」。
+5. `來源：` 這一頁用到的每一條事實各一行，寫成「- 網址｜來源裡的英文原文｜資料日期」，網址、原文和日期照事實清單抄，不要改寫。
+
+## 寫作規則
+- 全部用繁體中文和台灣用語。
+- 每一句都是完整的句子，有明確的主詞和動詞。禁止把句子壓縮成片語、標題式短句或電報體。
+- 因果關係用「因為」「所以」「因此」寫出來，不要讓讀者自己猜。
+- 專有名詞第一次出現時，用一句話解釋它，並在括號裡附上英文原文。
+- 用現成的詞，不要自創名詞。
+- 直接說一件事是什麼，不要用「它不是……而是……」的寫法。
+- 不要加免責聲明，不要寫空話，也不要寫交易建議。
+- 一頁介紹一個概念就好，不要為了完整而塞進第二個概念。
+
+## 事實規則
+- 內文裡的每一個數字、年份、公司名稱、機構名稱都必須來自事實清單。清單裡沒有的數字一律不要寫，也不要憑記憶補充。
+- 清單裡標「計算」的數字可以直接用。
+- 不需要把清單裡的事實全部用完，每頁挑最能說明那個概念的幾條。
+- 不要上網搜尋，直接寫。
+
+## 固定譯名
+Lean Hogs 瘦肉豬｜sow 母豬｜gilt 女豬（還沒生過小豬的年輕母豬）｜barrow 閹公豬｜boar 公豬｜farrowing 分娩｜weaning 離乳｜nursery 保育｜finishing 肥育｜feeder pig 保育後準備肥育的小豬｜market hog 肉豬｜breeding herd 種豬群｜pig crop 仔豬出生頭數｜carcass 屠體｜carcass weight 屠體重｜pork cutout 豬肉分切價值｜packer 肉品加工廠（屠宰並分切的公司）｜soybean meal 豆粕｜Hogs and Pigs report 生豬存欄報告｜Cold Storage report 冷藏庫存報告｜cash settlement 現金結算｜physical delivery 實物交割｜basis 基差
+
+## 這一章 3 頁的主題
+第 8 章「報告」（本章要回答：《生豬存欄報告》、每天的屠宰量和豬肉批發價，各自透露什麼？）
+- 第 1 頁：《生豬存欄報告》有哪些數字，怎麼讀。
+- 第 2 頁：每天的屠宰量和豬肉分切價值。
+- 第 3 頁：《冷藏庫存報告》。
+
+## 輸出方式
+把全部內容放在同一個 markdown 程式碼區塊（用三個反引號包起來）裡輸出，區塊外面不要寫任何說明。
+
+# 事實清單（第 8 章）
+每一條事實後面是來源網址、來源裡的英文原文、資料日期。標「計算」的數字是用同一份來源的數字算出來的，可以直接使用。
+
+## 第 8 章用
+F8-1｜《生豬存欄報告》由 USDA 國家農業統計局（NASS）一年發布 4 次，內容包含各類別的存欄頭數、依體重分組的肉豬頭數、分娩頭數和分娩意向。｜https://esmis.nal.usda.gov/publication/hogs-and-pigs｜"This full-text report, issued four times yearly, presents data on the U.S. pig crop for 16 major states and the U.S., including inventory number by class, weight group, farrowings, and farrowing intentions."｜USDA 出版品說明
+F8-2｜2026 年 9 月 24 日發布的報告：9 月 1 日全美豬隻存欄 7,430 萬頭，比前一年少 2%；種豬存欄 587 萬頭，少 1%；肉豬存欄 6,840 萬頭，少 2%。｜https://esmis.nal.usda.gov/sites/default/release-files/796073/hgpg0926.txt｜"United States inventory of all hogs and pigs on September 1, 2026 was 74.3 million head. This was down 2 percent from September 1, 2025"；"Breeding inventory, at 5.87 million head, was down 1 percent from last year"；"Market hog inventory, at 68.4 million head, was down 2 percent from last year"｜2026-09-24
+F8-3｜同一份報告：2026 年 6 月到 8 月的仔豬出生頭數是 3,450 萬頭，比前一年少 2%；這段期間分娩的母豬是 289 萬頭，少 3%；平均每胎存活 11.96 頭。｜同上｜"The June-August 2026 pig crop, at 34.5 million head, was down 2 percent from 2025. Sows farrowing during this period totaled 2.89 million head, down 3 percent from 2025."；"The average pigs saved per litter was 11.96"｜2026-09-24
+F8-4｜同一份報告的分娩意向：養豬戶打算在 2026 年 9 月到 11 月讓 285 萬頭母豬分娩，比前一年同期少 2%；2026 年 12 月到 2027 年 2 月打算讓 280 萬頭母豬分娩，比前一年同期多 2%。｜同上｜"United States hog producers intend to have 2.85 million sows farrow during the September-November 2026 quarter, down 2 percent from the actual farrowings during the same period one year earlier"；"Intended farrowings for December 2026-February 2027, at 2.80 million sows, are up 2 percent from the same period one year earlier"｜2026-09-24
+F8-5｜同一份報告，9 月 1 日的肉豬依體重分組（單位是千頭）：未滿 50 磅 21,866；50 到 119 磅 19,976；120 到 179 磅 14,142；180 磅以上 12,443。｜同上｜"Under 50 pounds 21,866；50-119 pounds 19,976；120-179 pounds 14,142；180 pounds and over 12,443"｜2026-09-24
+F8-6｜體重分組的用途：可以看出這些豬離養成、可以屠宰還有多久。｜https://www.cmegroup.com/education/events/econoday/675942｜"The report includes weight breakdowns, which is helpful in determining the how close hogs are to finishing and ready for slaughter."｜CME Group 經濟行事曆說明
+F8-7｜USDA 農業行銷局每天公布聯邦檢驗下的估計屠宰頭數。2026 年 11 月 16 日到 20 日這一週，星期一到星期五每天屠宰的豬分別是 486,000、499,000、495,000、487,000、476,000 頭，星期六是 147,000 頭。｜https://s3.amazonaws.com/barchart-news-store-prod/external_links/USDA/20261123-lswwklyblue.pdf｜"WEEKLY LIVESTOCK SLAUGHTER UNDER FEDERAL INSPECTION … HOGS … MONDAY (Est) 11/16 486,000；TUESDAY 499,000；WEDNESDAY 495,000；THURSDAY 487,000；FRIDAY 476,000；SATURDAY 147,000"｜2026-11-21 當週（USDA AMS《Weekly National Carlot Meat Report》）
+F8-8｜豬肉分切價值是 USDA 估計的一頭標準屠體的價值，用各部位分切肉的市場均價和產業平均的分切得率算出來；標準屠體目前設定為 215 磅、瘦肉率 55% 到 56%。｜https://www.ams.usda.gov/sites/default/files/media/LMRPorkCutoutHandout.pdf｜"USDA's Estimated Pork Carcass Cutout (PCC) is the estimated value of a standardized pork carcass … based upon industry-average cut yields and average market prices of sub-primal pork cuts."；"currently 55-56% lean, 215 pounds"｜2026-01（USDA AMS《User's Guide to USDA's Pork Carcass Cutout》）
+F8-9｜六個主要部位占屠體的比例：里肌（loin）25.17%、後腿（ham）24.59%、腹脇（belly）16.28%、前腿下段（picnic）11.37%、肩胛（butt）10.16%、肋排（sparerib）4.81%。｜同上｜"Loin 25.17%；Butt 10.16%；Picnic 11.37%；Sparerib 4.81%；Ham 24.59%；Belly 16.28%"｜2026-01
+F8-10｜每一座屠宰廠都會算自己的分切價值，這個數字是工廠願意付多少錢買豬最重要的決定因素。｜同上｜"A plant's cutout value is confidential, proprietary information and is the single most important determinant of the price the plant will pay for hogs."｜2026-01
+F8-11｜分切價值登在 USDA 的《National Daily Pork Report FOB Plant》（報告代號 LM_PK602）。｜同上｜"as it appears in USDA's National Daily Pork Report (LM_PK602)"｜2026-01
+F8-12｜《冷藏庫存報告》由 NASS 每月發布。2026 年 10 月 31 日，美國冷凍庫裡的豬肉是 4.061 億磅，比前一年多 8%，比 9 月底少 5%。｜https://brownfieldagnews.com/news/demand-the-difference-in-cold-storage-update/｜"pork rising 8% to 406.106 million pounds"｜2026-11（引用 USDA NASS《Cold Storage》）
+F8-13｜冷凍後腿（火腿原料）的月底庫存（單位是百萬磅）：2025 年 12 月底 67.3；2026 年 7 月底 156.0；8 月底 161.0；9 月底 160.6；10 月底 128.3。｜https://esmis.nal.usda.gov/sites/default/release-files/795741/cost0126.pdf｜"Total hams … 67,264"｜2026-01；https://www.nass.usda.gov/Publications/Todays_Reports/reports/cost0926.pdf｜"Total hams … 156,041 | 161,041"｜2026-09；https://www.nationalhogfarmer.com/market-news/red-meat-inventory-up-3-from-2025｜"ham 160.6 million pounds"｜2026-10-23；https://meatingplace.com/frozen-pork-beef-inventories-rise-as-poultry-stocks-decline/｜"Frozen ham inventories increased 26% year over year to 128.3 million pounds, despite declining 20% from September."｜2026-11
+F8-14｜冷凍腹脇肉（培根原料）的月底庫存（單位是百萬磅）：2025 年 12 月底 36.9；2026 年 7 月底 36.4；8 月底 23.7；9 月底 19.7；10 月底 20.9。｜https://esmis.nal.usda.gov/sites/default/release-files/795741/cost0126.pdf｜"Bellies … 36,896"｜2026-01；https://www.nass.usda.gov/Publications/Todays_Reports/reports/cost0926.pdf｜"Bellies … 36,380 | 23,684"｜2026-09；https://www.nationalhogfarmer.com/market-news/red-meat-inventory-up-3-from-2025｜"19.7 million pounds of pork bellies were in stock"｜2026-10-23；https://meatingplace.com/frozen-pork-beef-inventories-rise-as-poultry-stocks-decline/｜"Pork belly inventories reached 20.9 million pounds"｜2026-11
+F8-15｜庫存的季節性：秋天和冬末，豬肉常常是淨流入冷凍庫；聖誕節和復活節前火腿需求強。｜https://www.extension.iastate.edu/AGDm/livestock/html/b2-14.html｜"There is often net movement of pork into cold storage during the fall and late winter"；"Demand for hams, for example, tends to be strong prior to the Christmas and Easter holidays"｜2020-02

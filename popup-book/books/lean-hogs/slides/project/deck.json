@@ -1,0 +1,101 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-05T00:42:43Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "瘦肉豬期貨",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "outline",
+  "ch1",
+  "c1-1",
+  "c1-2",
+  "c1-3",
+  "ch2",
+  "c2-1",
+  "c2-2",
+  "c2-3",
+  "ch3",
+  "c3-1",
+  "c3-2",
+  "c3-3",
+  "ch4",
+  "c4-1",
+  "c4-2",
+  "c4-3",
+  "ch5",
+  "c5-1",
+  "c5-2",
+  "c5-3",
+  "ch6",
+  "c6-1",
+  "c6-2",
+  "c6-3",
+  "ch10",
+  "c10-1",
+  "c10-2",
+  "c10-3",
+  "ch11",
+  "c11-1",
+  "c11-2",
+  "c11-3"
+ ],
+ "sections": {
+  "s0": {
+   "description": "封面與目錄",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "第 1 章　肉是加工過的穀物",
+   "start": "ch1"
+  },
+  "s2": {
+   "description": "第 2 章　三種動物，三種時鐘",
+   "start": "ch2"
+  },
+  "s3": {
+   "description": "第 3 章　芝加哥商業交易所的畜產期貨",
+   "start": "ch3"
+  },
+  "s4": {
+   "description": "第 4 章　從母豬到豬排",
+   "start": "ch4"
+  },
+  "s5": {
+   "description": "第 5 章　豬週期",
+   "start": "ch5"
+  },
+  "s6": {
+   "description": "第 6 章　季節性",
+   "start": "ch6"
+  },
+  "s10": {
+   "description": "第 10 章　事件",
+   "start": "ch10"
+  },
+  "s11": {
+   "description": "第 11 章　誰在交易",
+   "start": "ch11"
+  }
+ },
+ "faces": {
+  "lxgw-wenkai-tc": {
+   "family": "LXGW WenKai TC",
+   "href": "https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap"
+  },
+  "noto-sans-tc": {
+   "family": "Noto Sans TC",
+   "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

@@ -1,0 +1,58 @@
+你要替一份繁體中文的教學投影片撰寫內容，主題是「瘦肉豬期貨」。讀者是一位物理碩士生，做期貨兩年，沒有畜牧背景。他想徹底理解這個商品，從動物本身一路理解到期貨價格，並且感受這個商品在結構上的美。
+
+這一次請寫 第 9 章。下面有一份我已經查證過的「事實清單」，請只根據這份清單來寫。
+
+## 格式
+每章寫 3 頁。章的標題用 `## 第 N 章　章名`，章標題下面先寫一行 `本章要回答：`，後面接一句問句。
+每一頁依序寫這五項：
+1. `### 頁標題`：一個簡短的主題。
+2. `內文：` 3 到 5 句完整的句子，合計大約 90 到 150 個中文字。一頁只講一個概念。
+3. `圖：` 用一到兩句話描述最適合這一頁的圖、圖表或示意圖。資料圖表只能畫清單裡有的數字，寫清楚橫軸和縱軸各是什麼。不要用雙軸圖。
+4. `術語：` 這一頁出現的英文術語，每個一行，寫成「- 英文｜美式 IPA 音標｜詞性｜中文」。
+5. `來源：` 這一頁用到的每一條事實各一行，只寫事實編號，例如「- F9-1」。
+
+## 寫作規則
+- 全部用繁體中文和台灣用語。
+- 每一句都是完整的句子，有明確的主詞和動詞。禁止把句子壓縮成片語、標題式短句或電報體。
+- 因果關係用「因為」「所以」「因此」寫出來，不要讓讀者自己猜。
+- 專有名詞第一次出現時，用一句話解釋它，並在括號裡附上英文原文。
+- 用現成的詞，不要自創名詞。
+- 直接說一件事是什麼，不要用「它不是……而是……」的寫法。
+- 不要加免責聲明，不要寫空話，也不要寫交易建議。
+- 一頁介紹一個概念就好，不要為了完整而塞進第二個概念。
+
+## 事實規則
+- 內文裡的每一個數字、年份、公司名稱、機構名稱都必須來自事實清單。清單裡沒有的數字一律不要寫，也不要憑記憶補充。
+- 清單裡標「計算」的數字可以直接用。
+- 不需要把清單裡的事實全部用完，每頁挑最能說明那個概念的幾條。
+- 不要上網搜尋，直接寫。
+
+## 固定譯名
+Lean Hogs 瘦肉豬｜sow 母豬｜gilt 女豬（還沒生過小豬的年輕母豬）｜barrow 閹公豬｜boar 公豬｜farrowing 分娩｜weaning 離乳｜nursery 保育｜finishing 肥育｜feeder pig 保育後準備肥育的小豬｜market hog 肉豬｜breeding herd 種豬群｜pig crop 仔豬出生頭數｜carcass 屠體｜carcass weight 屠體重｜pork cutout 豬肉分切價值｜packer 肉品加工廠（屠宰並分切的公司）｜soybean meal 豆粕｜Hogs and Pigs report 生豬存欄報告｜Cold Storage report 冷藏庫存報告｜cash settlement 現金結算｜physical delivery 實物交割｜basis 基差
+
+## 這一章 3 頁的主題
+第 9 章「養豬利潤」（本章要回答：豬價減掉玉米和豆粕的成本以後，這個利潤怎麼決定養豬戶要擴產還是縮產？）
+- 第 1 頁：豬玉米比。
+- 第 2 頁：愛荷華州立大學的養豬報酬估計。
+- 第 3 頁：利潤怎麼變成擴產或縮產的決定。
+
+## 輸出方式
+把全部內容放在同一個 markdown 程式碼區塊（用三個反引號包起來）裡輸出，區塊外面不要寫任何說明。
+
+# 事實清單（第 9 章）
+每一條事實的開頭是編號，後面是來源裡的英文原文和資料日期。標「計算」的數字是用同一份來源的數字算出來的，可以直接使用。
+
+## 第 9 章用
+F9-1｜豬玉米比（hog-corn ratio）是價值等於 100 磅活豬的玉米英斗數，算法是每百磅活豬的價格除以每英斗玉米的價格。｜"the number of bushels of corn that it takes to equal the value of 100 pounds of live hog. Specifically, it is the price of hogs ($ per cwt.) divided by the price of corn ($ per bushel)."｜Pork Information Gateway《Understanding Hog Production and Price Cycles》
+F9-2｜豬玉米比高於平均時，養豬戶傾向讓更多母豬配種、生產更多的豬。｜同上｜"When the hog-corn ratio is higher than average, producers tend to respond by breeding more sows and producing more hogs."
+F9-3｜豬玉米比的限制：它只反映玉米這一項投入的價格，沒有反映其他投入的價格變化。｜同上｜"Since the ratio reflects only the price of one input (corn), it fails to reflect the price changes in other inputs"
+F9-4（舉例用的算式，數字是假設的）｜如果活豬每百磅 60 美元、玉米每英斗 4 美元，豬玉米比就是 15。
+F9-5｜愛荷華州立大學每個月發布「一貫作業」（farrow-to-finish，從母豬分娩一路養到肉豬出售）養豬場的估計報酬，以一頭 270 磅的肉豬為單位。2026 年 1 月到 10 月出售的豬，每頭總成本在 166.68 到 176.76 美元之間，其中飼料成本在 84.14 到 93.01 美元之間。｜"Total, $/hd 84.14 … 93.01"；"Total Costs, $/hd 166.68 167.66 169.64 171.02 173.01 175.60 175.44 176.37 175.70 176.76"｜2026 年 1 月到 10 月
+F9-6（計算）｜在這份估算裡，飼料大約占總成本的一半（1 月 50%，10 月 53%）。｜由 F9-5 計算
+F9-7｜同一份估算的損益兩平價格（單位是每百磅屠體重的美元）：2026 年 1 月 82.31，10 月 87.29。售價：1 月 82.95、2 月 87.55、3 月 91.07、4 月 90.91、5 月 91.74、6 月 93.06、7 月 96.27、8 月 94.03、9 月 84.85、10 月 73.45。｜同上｜"Breakeven price, $/carcass cwt 82.31 82.80 83.77 84.45 85.44 86.71 86.64 87.10 86.77 87.29"；"Selling price, $/carcass cwt 82.95 87.55 91.07 90.91 91.74 93.06 96.27 94.03 84.85 73.45"｜2026 年 1 月到 10 月
+F9-8｜同一份估算的每頭損益（含糞肥收入，單位是美元）：2026 年 1 月 7.56、2 月 15.95、3 月 21.76、4 月 21.24、5 月 21.00、6 月 20.79、7 月 27.21、8 月 20.63、9 月 1.71、10 月 −21.88。｜同上｜"Total profit (loss), $/hd 7.56 15.95 21.76 21.24 21.00 20.79 27.21 20.63 1.71 -21.88"｜2026 年 1 月到 10 月
+F9-9｜依照這個模型，愛荷華州的一貫作業養豬場從 2024 年 4 月到 2026 年 8 月每個月都有獲利。這個模型是獲利趨勢的基準，不代表任何一家實際的養豬場。｜"from April 2024 to August 2026, farrow to finish hog operations represented by the Iowa farrow-to-finish model have been profitable."；"provides a benchmark for profitability trends, but it does not represent any one operation, system, or firm."｜2026-10（USDA ERS，LDP-M-388）
+F9-10｜USDA 在 2026 年 10 月預測 2026/27 年度的玉米價格是每英斗 4.70 美元，比前一年高 13%；豆粕價格是每短噸 340 美元，比前一年高 5%。｜同上｜"In October 2026, USDA forecasts 2026/27 corn prices at $4.70, up 13 percent year over year. Soybean meal prices for 2026/27 are projected at $340 per short ton, 5 percent higher than a year earlier."｜2026-10
+F9-11｜長期來看：1998 到 2024 這 27 年裡，養豬的產值每一年都高於營運成本，有 19 年高於營運成本加上持有成本，只有 13 年高於全部成本。｜"During the 27 years from 1998 to 2024, the gross value of production associated with 100 pounds of hog weight gain exceeded operating costs in all years, operating and ownership costs in 19 years, and total costs in 13 years."｜2026-06（USDA ERS 報告 ERR-361）
+F9-12｜擴張通常會持續到供給變多、價格跌到多數養豬戶無利可圖為止；這時一部分養豬戶會減產或退出，淘汰母豬和少留女豬又會讓屠宰量暫時增加。｜"Expansion typically continues until larger supplies cause prices to drop to unprofitable levels for most producers. Some producers respond by either cutting back on their production or by leaving the hog business. Liquidation of sows and smaller gilt retention add to slaughter supplies as the expansion phase of the cycle ends."｜Pork Information Gateway
+F9-13｜現況：雖然連續獲利，2026 年 9 月 1 日的種豬存欄仍比前一年少 1%，9 月到 11 月的分娩意向比前一年少 2%。USDA 經濟研究局列出可能限制擴張的因素，包括利率的不確定性、政策風險，以及從加拿大進口豬隻來肥育的成本相對較低。｜"Breeding inventory, at 5.87 million head, was down 1 percent from last year"｜2026-09-24；"Factors that could limit industry expansion include, and are not limited to, interest rate uncertainty, policy risks, and the relatively (lower) cost of importing Canadian animals for finishing."｜2026-10

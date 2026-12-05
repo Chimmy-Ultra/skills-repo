@@ -1,0 +1,59 @@
+你要替一份繁體中文的教學投影片撰寫內容，主題是「瘦肉豬期貨」。讀者是一位物理碩士生，做期貨兩年，沒有畜牧背景。他想徹底理解這個商品，從動物本身一路理解到期貨價格，並且感受這個商品在結構上的美。
+
+這一次請寫 第 7 章。下面有一份我已經查證過的「事實清單」，請只根據這份清單來寫。
+
+## 格式
+每章寫 3 頁。章的標題用 `## 第 N 章　章名`，章標題下面先寫一行 `本章要回答：`，後面接一句問句。
+每一頁依序寫這五項：
+1. `### 頁標題`：一個簡短的主題。
+2. `內文：` 3 到 5 句完整的句子，合計大約 90 到 150 個中文字。一頁只講一個概念。
+3. `圖：` 用一到兩句話描述最適合這一頁的圖、圖表或示意圖。資料圖表只能畫清單裡有的數字，寫清楚橫軸和縱軸各是什麼。不要用雙軸圖。
+4. `術語：` 這一頁出現的英文術語，每個一行，寫成「- 英文｜美式 IPA 音標｜詞性｜中文」。
+5. `來源：` 這一頁用到的每一條事實各一行，只寫事實編號，例如「- F7-1」。
+
+## 寫作規則
+- 全部用繁體中文和台灣用語。
+- 每一句都是完整的句子，有明確的主詞和動詞。禁止把句子壓縮成片語、標題式短句或電報體。
+- 因果關係用「因為」「所以」「因此」寫出來，不要讓讀者自己猜。
+- 專有名詞第一次出現時，用一句話解釋它，並在括號裡附上英文原文。
+- 用現成的詞，不要自創名詞。
+- 直接說一件事是什麼，不要用「它不是……而是……」的寫法。
+- 不要加免責聲明，不要寫空話，也不要寫交易建議。
+- 一頁介紹一個概念就好，不要為了完整而塞進第二個概念。
+
+## 事實規則
+- 內文裡的每一個數字、年份、公司名稱、機構名稱都必須來自事實清單。清單裡沒有的數字一律不要寫，也不要憑記憶補充。
+- 清單裡標「計算」的數字可以直接用。
+- 不需要把清單裡的事實全部用完，每頁挑最能說明那個概念的幾條。
+- 不要上網搜尋，直接寫。
+
+## 固定譯名
+Lean Hogs 瘦肉豬｜sow 母豬｜gilt 女豬（還沒生過小豬的年輕母豬）｜barrow 閹公豬｜boar 公豬｜farrowing 分娩｜weaning 離乳｜nursery 保育｜finishing 肥育｜feeder pig 保育後準備肥育的小豬｜market hog 肉豬｜breeding herd 種豬群｜pig crop 仔豬出生頭數｜carcass 屠體｜carcass weight 屠體重｜pork cutout 豬肉分切價值｜packer 肉品加工廠（屠宰並分切的公司）｜soybean meal 豆粕｜Hogs and Pigs report 生豬存欄報告｜Cold Storage report 冷藏庫存報告｜cash settlement 現金結算｜physical delivery 實物交割｜basis 基差
+
+## 這一章 3 頁的主題
+第 7 章「合約和指數」（本章要回答：瘦肉豬期貨是現金結算，最後結算到哪一個價格？）
+- 第 1 頁：合約規格。
+- 第 2 頁：「瘦肉」和「屠體重」是什麼意思，為什麼從活豬合約改成瘦肉豬合約。
+- 第 3 頁：CME 瘦肉豬指數（CME Lean Hog Index）怎麼算出來。
+
+## 輸出方式
+把全部內容放在同一個 markdown 程式碼區塊（用三個反引號包起來）裡輸出，區塊外面不要寫任何說明。
+
+# 事實清單（第 7 章）
+每一條事實的開頭是編號，後面是來源裡的英文原文和資料日期。標「計算」的數字是用同一份來源的數字算出來的，可以直接使用。
+
+## 第 7 章用
+F7-1｜瘦肉豬期貨每口合約是 40,000 磅（大約 18 公噸），報價單位是每磅美分，最小跳動是每磅 0.00025 美元，等於每口 10 美元。｜"Contract Unit 40,000 pounds (~18 MT)"；"U.S. Cents per pound"；"$.00025 per pound ($10 per contract)"｜2021（CME Group 在 USDA AMS 的簡報）
+F7-2｜合約月份是 2 月、4 月、5 月、6 月、7 月、8 月、10 月、12 月；最後交易日是合約月份的第 10 個營業日，交易在中午 12:00 結束。｜同上｜"2 Monthly contracts of Feb, Apr, May, Jun, Jul, Aug, Oct, Dec"；"10th business day of the contract month, 12:00 p.m."｜2021
+F7-3｜在 CME Globex 電子交易平台上的代號是 HE。｜"CME Globex: HE"｜CME Group 現行合約規格
+F7-4（計算）｜每口 40,000 磅，所以價格每變動 1 美分，一口合約的價值變動 400 美元；價格在每磅 80 美分的時候，一口合約的價值是 32,000 美元。｜由 F7-1 計算
+F7-5｜交易單位在規則手冊裡的寫法是「40,000 磅瘦肉價值的豬隻屠體」；到期時所有未平倉合約用最後交易日為止 2 天期間的 CME 瘦肉豬指數現金結算。｜"The unit of trading shall be 40,000 pounds of lean value hog carcasses."；"All contracts open as of the termination of trading shall be cash settled based upon the CME Lean Hog Index® for the two–day period ending on the day on which trading terminates."｜CME 規則手冊第 152 章
+F7-6｜這個合約的前身是實物交割的活豬期貨，賣方把活豬送到皮奧里亞、奧馬哈、蘇城、蘇瀑等地的牲畜場；實物交割的最後一個到期月份是 1996 年 12 月，現金結算的第一個到期月份是 1997 年 2 月。｜"Physical delivery (last expiration in December 1996)"；"Stockyard delivery at par in Peoria, Omaha, Sioux City, Sioux Falls"；"Cash settlement (first expiration in February 1997)"｜2021
+F7-7｜改成瘦肉豬合約的原因：產業已經改用屠體計價，肉品加工廠付的價格取決於屠體的瘦肉含量，而不是活豬的毛重。｜"the industry has developed carcass-based pricing systems in which the price paid for hogs is a function of lean meat content and not gross live weight."；"while both contracts have 40,000 pound trading units, the lean hog contract represents lean (carcass-based) hogs."｜1996-08（伊利諾大學 OFOR 論文 96-03）
+F7-8｜屠體重和活體重的換算：合約改制時採用 0.74 的標準屠宰率，例如瘦肉豬期貨每百磅 60 美元，乘以 0.74 等於每百磅活體重 44.40 美元；合約以瘦肉率 51% 到 52% 的屠體為基準。｜"conversion was made to a lean hog contract using the standard yield of .74. For example, a lean hog futures at $60 * .74 equals $44.40 per live hundredweight. The lean contract is based upon a 51% to 52% lean carcass."｜1998（普渡大學 Swine Day 報告）
+F7-9｜指數的資料來源是 USDA 農業行銷局每天公布的《National Daily Direct Hog Prior Day Report – Slaughtered Swine》（報告代號 LM_HG201）。樣本是肉品加工廠向生產者買進的閹公豬和女豬，包含三種成交方式：議價（negotiated）、依豬隻或豬肉市場公式計價（swine or pork market formula）、議定公式（negotiated formula）。｜"The sample consists of all producer-sold negotiated, and swine or pork market formula and negotiated formula barrows and gilts purchased on a lean value direct basis by packers for which the head count, average net price and average carcass weight are reported in the “National Daily Direct Hog Prior Day Report-Slaughtered Swine” released by the USDA."｜2016-09（CME 公告 SER-7740）
+F7-10｜算法：每一種成交方式各自用「頭數 × 平均屠體重」得到當天的總重量，再乘以平均淨價得到當天的總價值；把連續 2 天的總價值加起來，除以連續 2 天的總重量，就是指數。｜"Weighted by Head Count and Average Carcass Weight"；"Averaged over 2 days"；"CME Lean Hog Index = Sum of Daily Total Value from the last 2 days ÷ Sum of Daily Total Weight from the last 2 days"｜2021
+F7-11｜議定公式這一類是從 2016 年 10 月 12 日起納入的。｜"Commencing on Wednesday, October 12, 2016 … will include the negotiated formula purchases."｜2016-09
+F7-12｜現在指數幾乎全部由公式計價的交易組成；議價交易仍然重要，因為很多公式的基準價來自議價成交。｜"the Lean Hog Index is now almost entirely comprised of Formula trade. Negotiated hog trade is still important, however, because negotiated transactions provide the base price for much of the Formula trades."｜2020
+F7-13｜一天的實際例子：2026 年 11 月 27 日的 LM_HG201 日報裡，生產者賣出的豬共 240,769 頭，其中議價成交 2,536 頭，依豬隻或豬肉市場公式計價 130,761 頭。｜"Producer Sold: NEG | OMF | SPMF | OPA | Total；Head Count 2,536 | 25,101 | 130,761 | 81,259 | 240,769"｜2026-11-27（USDA AMS《National Daily Hog and Pork Summary》）
+F7-14（計算）｜在 F7-13 那一天，議價成交只占生產者賣出頭數的大約 1%，依豬隻或豬肉市場公式計價的占大約 54%。｜由 F7-13 計算
