@@ -152,3 +152,29 @@ h1,h2,h3{ font-family:var(--hd); color:var(--ink); font-weight:400; }
 .oppair{ display:flex; gap:40px; }
 .opc{ display:flex; flex-direction:column; align-items:center; gap:12px; }
 .opcap{ font-family:var(--hd); font-size:32px; color:var(--ink); }
+
+/* chapters 7-9 and closing */
+.xlong .txt{ width:920px; }
+.xlong .vis{ width:680px; }
+.ccard{ box-sizing:border-box; border:2px solid var(--terra); border-radius:8px; background:#F1D9CF; padding:20px 24px; display:flex; flex-direction:column; gap:12px; }
+.cch{ font-family:var(--hd); font-size:32px; color:var(--ink); }
+.ccgrid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; }
+.spcell{ display:flex; flex-direction:column; gap:2px; }
+.spk2{ font-size:24px; color:var(--muted); }
+.spv2{ font-size:24px; line-height:1.45; font-weight:700; color:var(--ink); }
+.mstrip{ display:flex; gap:6px; }
+.mcell{ box-sizing:border-box; height:52px; display:flex; align-items:center; justify-content:center; border:2px solid var(--line); border-radius:4px; background:var(--paper); }
+.mcell.on{ background:var(--terra); border-color:var(--terra); }
+.mnum{ font-size:24px; color:var(--ink); }
+.mcell.on .mnum{ color:#FBF6EA; font-weight:700; }
+.hbv3{ font-size:24px; font-weight:700; color:var(--ink); }
+.hbn2{ font-size:24px; line-height:1.4; color:var(--ink); margin-top:6px; }
+.split{ display:flex; gap:4px; height:28px; }
+.legend2{ display:flex; align-items:center; gap:12px; }
+.sw2{ width:28px; height:20px; border-radius:3px; }
+.lgt{ font-size:24px; color:var(--body); margin-right:16px; }
+.closing{ display:flex; flex-direction:column; gap:44px; }
+.chainwrap{ margin-top:150px; }
+.chainbx{ justify-content:center; align-items:center; }
+.bt.c{ text-align:center; }
+.closesow{ position:absolute; left:1406px; top:690px; width:386px; height:250px; object-fit:contain; }

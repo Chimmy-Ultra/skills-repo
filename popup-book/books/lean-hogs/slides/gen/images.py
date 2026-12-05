@@ -11,7 +11,7 @@ PAPER = (0xF7, 0xEF, 0xDC)
 
 
 # crops (left, top, right, bottom) in source pixels, applied before feathering
-CROP = {'ch1-meats.png': (40, 150, 1160, 730), 'ch11-people.png': (180, 60, 1200, 768), 'ch4-stages.png': (30, 170, 1350, 420)}
+CROP = {'ch1-meats.png': (40, 150, 1160, 730), 'ch11-people.png': (180, 60, 1200, 768), 'ch4-stages.png': (30, 170, 1350, 420), 'ch7-cuts.png': (60, 90, 1320, 730)}
 
 
 def feather(im, frac=0.12):
@@ -44,6 +44,10 @@ def main():
             im = feather(im)
         im.save(f'{ROOT}/img_out/{name}', optimize=True)
         print(name, im.size)
+        if name == 'cover.png':  # the sow and piglets alone, for the closing slide
+            sow = feather(Image.open(f).convert('RGB').crop((700, 330, 1376, 768)))
+            sow.save(f'{ROOT}/img_out/closing-sow.png', optimize=True)
+            print('closing-sow.png', sow.size)
 
 
 if __name__ == '__main__':

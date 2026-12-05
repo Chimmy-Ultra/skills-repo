@@ -469,6 +469,189 @@ def c6_3(s, img):
             + source('伊利諾大學 farmdoc daily（2018）') + '</div>')
 
 
+# ---------------- chapter 7 ----------------
+
+def _csv(name):
+    import csv, os
+    return list(csv.DictReader(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', name))))
+
+
+def c7_1(s, img):
+    """Contract card for HE, then a 12-month strip with the 8 contract months filled."""
+    W_ = s['vw']
+    cells = [('代號', 'HE'), ('每口', '40,000 磅'), ('報價單位', '每磅美分'),
+             ('最小跳動', '每磅 0.00025 美元＝每口 10 美元'), ('每變動 1 美分', '每口 400 美元'), ('到期', '現金結算')]
+    card = ''.join(f'<div class="spcell"><p class="spk2">{k}</p><p class="spv2">{v}</p></div>' for k, v in cells)
+    months = {2, 4, 5, 6, 7, 8, 10, 12}
+    cw = (W_ - 11 * 6) // 12
+    strip = ''.join(f'<div class="mcell{" on" if m in months else ""}" style="width:{cw}px"><p class="mnum">{m}</p></div>' for m in range(1, 13))
+    return (f'<div class="vcol"><div class="ccard"><p class="cch">瘦肉豬期貨</p><div class="ccgrid">{card}</div></div>'
+            f'<p class="cap" style="margin-top:12px">合約月份（標色的 8 個月）</p><div class="mstrip">{strip}</div>'
+            f'<p class="cap2">每個合約在該月第 10 個營業日中午 12:00 結束交易。</p>'
+            + source('CME Group 合約規格與規則手冊第 152 章、CME 在 USDA AMS 的簡報（2021）') + '</div>')
+
+
+def c7_2(s, img):
+    """Live hog -> carcass at the standard yield 0.74; the same price written per carcass cwt and per live cwt."""
+    W_ = s['vw']
+    h = Host(W_, 200)
+    bw = 230
+    h.box(0, 40, bw, 120, [('活豬', 't'), ('活體重', 's')], 'paper2')
+    h.box(W_ - bw, 40, bw, 120, [('屠體', 't'), ('屠體重', 's')], 'terra')
+    h.conn(bw, 100, W_ - bw, 100, width=4)
+    h.lab(bw + 10, 40, W_ - 2 * bw - 20, '標準屠宰率 0.74', 'lb strong c')
+    k = (W_ - 260) / 60
+    rows = (f'<div class="hbr"><p class="hbn" style="width:240px">每百磅屠體重</p><div class="hbb2" style="width:{round(60*k)}px;height:44px;background:{TERRA}"></div></div>'
+            f'<p class="hbv3" style="margin-left:254px">60 美元</p>'
+            f'<div class="hbr" style="margin-top:12px"><p class="hbn" style="width:240px">每百磅活體重</p><div class="hbb2" style="width:{round(44.40*k)}px;height:44px;background:{LINE}"></div></div>'
+            f'<p class="hbv3" style="margin-left:254px">44.40 美元</p>')
+    return (f'<div class="vcol">{h.html()}<p class="cap" style="margin-top:20px">同一個價格的兩種寫法：60 × 0.74 ＝ 44.40</p>'
+            f'<div class="hbrs" style="width:auto;gap:4px">{rows}</div>'
+            '<p class="cap2">合約以瘦肉率 51% 到 52% 的屠體為基準。</p>'
+            + source('普渡大學 Swine Day 報告（1998）') + '</div>')
+
+
+def c7_3(s, img):
+    """The index formula as a three-step flow, then producer-sold head counts on 2026-11-27."""
+    W_ = s['vw']
+    h = Host(W_, 300)
+    h.box(0, 0, W_, 64, [('頭數 × 平均屠體重 ＝ 總重量', 't')], 'paper2')
+    h.box(0, 94, W_, 64, [('總重量 × 平均淨價 ＝ 總價值', 't')], 'paper2')
+    h.box(0, 188, W_, 110, [('連續 2 天的總價值 ÷ 連續 2 天的總重量<br>＝ 指數', 't')], 'terra')
+    h.conn(W_ // 2, 64, W_ // 2, 94)
+    h.conn(W_ // 2, 158, W_ // 2, 188)
+    rows = [('生產者賣出（總數）', 240769), ('依豬隻或豬肉市場公式計價', 130761), ('議價成交', 2536)]
+    k = (W_ - 300 - 28 - 130) / 240769
+    bars = ''.join(f'<div class="hbr"><p class="hbn" style="width:300px">{n}</p><div class="hbb2" style="width:{max(4, round(v*k))}px;background:{TERRA if i == 2 else LINE}"></div><p class="hbv2">{v:,} 頭</p></div>'
+                   for i, (n, v) in enumerate(rows))
+    return (f'<div class="vcol"><p class="cap">每一種成交方式先這樣算，再合併成指數</p>{h.html()}'
+            f'<p class="cap" style="margin-top:8px">2026 年 11 月 27 日 LM_HG201 日報：生產者賣出的豬</p><div class="hbrs" style="width:auto;gap:8px">{bars}</div>'
+            + source('CME 公告 SER-7740（2016）、USDA AMS 日報（2026）') + '</div>')
+
+
+# ---------------- chapter 8 ----------------
+
+def c8_1(s, img):
+    """Inventory split (breeding vs market hogs) and market hogs by weight group on Sept 1, 2026."""
+    W_ = s['vw']
+    rows = _csv('market_hogs_by_weight_2026-09-01.csv')
+    names = {'under 50 lb': '未滿 50 磅', '50-119 lb': '50–119 磅', '120-179 lb': '120–179 磅', '180 lb and over': '180 磅以上'}
+    cols = ['#D9C9B6', '#C9A898', '#BE8270', TERRA]
+    items = [(names[r['weight_group']], int(r['thousand_head']), c, f'{int(r["thousand_head"]):,}') for r, c in zip(rows, cols)]
+    total = 587 + 6840
+    bw = W_ - 4
+    split = (f'<div class="split"><div style="width:{round(bw*587/total)}px;background:{SAGE}"></div><div style="width:{round(bw*6840/total)}px;background:{TERRA}"></div></div>')
+    return (f'<div class="vcol"><p class="cap">全美 7,430 萬頭 ＝ 種豬 587 萬頭 ＋ 肉豬 6,840 萬頭</p>{split}'
+            f'<p class="cap" style="margin-top:16px">肉豬依體重分組（千頭，2026 年 9 月 1 日）</p>'
+            + _vbars(items, 210, 21866, colw=160, gap=16, small=True)
+            + '<p class="cap2">越往右的組別越接近可宰的體重。</p>'
+            + source('USDA NASS《生豬存欄報告》（2026 年 9 月）') + '</div>')
+
+
+def c8_2(s, img):
+    """The primal-cut picture (unlabelled) above the six primal yields."""
+    W_ = s['vw']
+    rows = _csv('cutout_primal_yields.csv')
+    zh = {'Loin': '里肌', 'Ham': '後腿', 'Belly': '腹脇', 'Picnic': '前腿下段', 'Butt': '肩胛', 'Sparerib': '肋排'}
+    bars = _hbars([(zh[r['primal']], float(r['percent_of_carcass']), f'{float(r["percent_of_carcass"]):.2f}%') for r in rows], 25.17, W_ - 280, namew=110)
+    ih = 196
+    return (f'<div class="vcol"><img class="vimg" src="{img("ch7-cuts.png")}" alt="一頭豬的側面，主要分切部位用不同顏色標出" style="width:{W_}px;height:{ih}px">'
+            f'<p class="cap">六個主要部位占標準屠體的比例</p><div class="hbrs" style="width:auto;gap:12px">{bars}</div>'
+            + source('USDA AMS《User's Guide to USDA's Pork Carcass Cutout》（2026 年 1 月）') + '</div>')
+
+
+def c8_3(s, img):
+    """Frozen hams and bellies at five month-ends; a visible break between Dec 2025 and Jul 2026."""
+    W_ = s['vw']
+    rows = _csv('cold_storage_hams_bellies.csv')
+    h = Host(W_, 430)
+    base, top, TR = 330, 170, 270
+    k = TR / top
+    gw, bwid = 112, 42
+    xs = [20, 20 + gw + 70] + [20 + gw + 70 + gw * i for i in range(1, 4)]
+    body = f'<line x1="0" y1="{base}" x2="{W_}" y2="{base}" stroke="{LINE}" stroke-width="2"/>'
+    bx = xs[0] + gw + 24
+    body += (f'<rect x="{bx - 6}" y="{base - 14}" width="34" height="28" fill="{PAPER}"/>'
+             f'<line x1="{bx - 4}" y1="{base + 12}" x2="{bx + 8}" y2="{base - 12}" stroke="{INK}" stroke-width="2"/>'
+             f'<line x1="{bx + 12}" y1="{base + 12}" x2="{bx + 24}" y2="{base - 12}" stroke="{INK}" stroke-width="2"/>')
+    for x, r in zip(xs, rows):
+        hm, bl = float(r['hams_million_lb']), float(r['bellies_million_lb'])
+        body += f'<rect x="{x}" y="{base - hm*k:.1f}" width="{bwid}" height="{hm*k:.1f}" fill="{TERRA}"/>'
+        body += f'<rect x="{x + bwid + 6}" y="{base - bl*k:.1f}" width="{bwid}" height="{bl*k:.1f}" fill="{OCHRE}"/>'
+    h.svg(body, '分組直條圖：冷凍後腿與冷凍腹脇肉在 2025 年 12 月底和 2026 年 7 到 10 月底的庫存，兩段時間之間有斷開記號')
+    dates = ['2025 年<br>12 月底', '2026 年<br>7 月底', '<br>8 月底', '<br>9 月底', '<br>10 月底']
+    for x, r, d in zip(xs, rows, dates):
+        hm, bl = float(r['hams_million_lb']), float(r['bellies_million_lb'])
+        h.lab(x - 14, round(base - hm * k - 36), 70, f'{hm:.1f}', 'lb val24 c')
+        h.lab(x + bwid - 8, round(base - bl * k - 36), 70, f'{bl:.1f}', 'lb val24 c')
+        h.lab(x - 20, base + 10, gw + 10, d, 'lb ax c')
+    leg = (f'<div class="legend2"><div class="sw2" style="background:{TERRA}"></div><p class="lgt">冷凍後腿（做火腿）</p>'
+           f'<div class="sw2" style="background:{OCHRE}"></div><p class="lgt">冷凍腹脇肉（做培根）</p></div>')
+    return (f'<div class="vcol"><p class="cap">月底冷凍庫存（百萬磅）</p>{leg}{h.html()}'
+            + source('USDA NASS《冷藏庫存報告》（2026 年 1、9 月）及當月新聞引述') + '</div>')
+
+
+# ---------------- chapter 9 ----------------
+
+def c9_1(s, img):
+    """Hog-corn ratio as a balance of value: one 60-dollar bar of hog = 15 stacked 4-dollar bushels of corn."""
+    h = Host(800, 460)
+    base, TR = 370, 320
+    body = f'<rect x="120" y="{base - TR}" width="180" height="{TR}" fill="{TERRA}"/>'
+    bh = TR / 15
+    for i in range(15):
+        body += f'<rect x="500" y="{base - (i+1)*bh + 2:.1f}" width="180" height="{bh - 4:.1f}" rx="3" fill="{OCHRE}"/>'
+    body += f'<line x1="60" y1="{base}" x2="740" y2="{base}" stroke="{LINE}" stroke-width="2"/>'
+    h.svg(body, '左邊一根長條是 100 磅活豬價值 60 美元，右邊 15 格每英斗 4 美元的玉米疊到同樣的 60 美元')
+    h.lab(330, base - TR / 2 - 40, 140, '＝', 'lb big c')
+    h.lab(70, base + 12, 280, '100 磅活豬<br>60 美元', 'lb nm24 c')
+    h.lab(450, base + 12, 280, '15 英斗玉米<br>每英斗 4 美元', 'lb nm24 c')
+    h.lab(620, 0, 180, '舉例的數字', 'lb tagp')
+    return (f'<div class="vcol"><p class="cap">豬玉米比 ＝ 60 ÷ 4 ＝ 15</p>{h.html()}'
+            + source('Pork Information Gateway《Understanding Hog Production and Price Cycles》') + '</div>')
+
+
+def c9_2(s, img):
+    """ISU farrow-to-finish profit per head incl. manure, Jan–Oct 2026; zero line; October negative."""
+    W_ = s['vw']
+    rows = _csv('isu_farrow_to_finish_2026.csv')
+    v = [float(r['total_profit_per_head_incl_manure']) for r in rows]
+    h = Host(W_, 430)
+    xl, xr = 70, W_ - 10
+    zero, k = 200, 5.2
+    n = len(v); slot = (xr - xl) / n; bw = slot * 0.6
+    body = ''
+    for t in (-20, 20):
+        body += f'<line x1="{xl}" y1="{zero - t*k:.1f}" x2="{xr}" y2="{zero - t*k:.1f}" stroke="{PAPER2}" stroke-width="2"/>'
+    for i, x in enumerate(v):
+        X = xl + slot * i + (slot - bw) / 2
+        y = zero - max(x, 0) * k; hh = abs(x) * k
+        col = SAGE if x < 0 else (OCHRE if i == 6 else TERRA)
+        body += f'<rect x="{X:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{max(hh, 2):.1f}" fill="{col}"/>'
+    body += f'<line x1="{xl}" y1="{zero}" x2="{xr}" y2="{zero}" stroke="{INK}" stroke-width="2"/>'
+    h.svg(body, '直條圖：2026 年 1 到 10 月每頭豬損益，7 月最高 27.21 美元，10 月虧損 21.88 美元')
+    for t in (-20, 0, 20):
+        h.lab(0, round(zero - t * k - 17), 56, f'{t}' if t >= 0 else f'−{-t}', 'lb ax r')
+    for i in range(n):
+        h.lab(round(xl + slot * i + slot / 2 - 30), 360, 60, str(i + 1), 'lb ax c')
+    h.lab(xl, 394, xr - xl, '出售月份（2026 年）', 'lb ax c')
+    X7 = xl + slot * 6 + slot / 2
+    h.lab(round(X7 - 70), round(zero - v[6] * k - 40), 140, f'7 月 {v[6]:.2f}', 'lb val24 c')
+    X10 = xl + slot * 9 + slot / 2
+    h.lab(round(X10 - bw / 2 - 168), zero + 24, 160, f'10 月 −{-v[9]:.2f}', 'lb val24 r')
+    return (f'<div class="vcol"><p class="cap">一貫作業每頭豬損益（含糞肥收入，美元）</p>{h.html()}'
+            '<p class="cap2">每頭總成本 166.68–176.76 美元，其中飼料 84.14–93.01 美元。</p>'
+            + source('愛荷華州立大學 Estimated Returns to Farrow to Finish（2026）') + '</div>')
+
+
+def c9_3(s, img):
+    """Years (of 27, 1998–2024) in which the value of production covered each cost level."""
+    items = [('高於營運成本', 27, TERRA, '27 年'), ('高於營運加持有成本', 19, '#C9A898', '19 年'), ('高於全部成本', 13, '#D9C9B6', '13 年')]
+    return (f'<div class="vcol"><p class="cap">1998–2024 年，共 27 年：養豬產值高於各層成本的年數</p>'
+            + _vbars(items, 320, 27, colw=210, gap=24)
+            + source('美國農業部經濟研究局（USDA ERS）報告 ERR-361（2026）') + '</div>')
+
+
 # ---------------- chapter 10 ----------------
 
 def _vbars(items, track, top, colw=200, gap=40, fade=False, small=False):
@@ -601,6 +784,9 @@ VISUALS = {
     'c4-1': c4_1, 'c4-2': c4_2, 'c4-3': c4_3,
     'c5-1': c5_1, 'c5-2': c5_2, 'c5-3': c5_3,
     'c6-1': c6_1, 'c6-2': c6_2, 'c6-3': c6_3,
+    'c7-1': c7_1, 'c7-2': c7_2, 'c7-3': c7_3,
+    'c8-1': c8_1, 'c8-2': c8_2, 'c8-3': c8_3,
+    'c9-1': c9_1, 'c9-2': c9_2, 'c9-3': c9_3,
     'c10-1': c10_1, 'c10-2': c10_2, 'c10-3': c10_3,
     'c11-1': c11_1, 'c11-2': c11_2, 'c11-3': c11_3,
 }

@@ -40,6 +40,18 @@
   "c6-1",
   "c6-2",
   "c6-3",
+  "ch7",
+  "c7-1",
+  "c7-2",
+  "c7-3",
+  "ch8",
+  "c8-1",
+  "c8-2",
+  "c8-3",
+  "ch9",
+  "c9-1",
+  "c9-2",
+  "c9-3",
   "ch10",
   "c10-1",
   "c10-2",
@@ -47,7 +59,8 @@
   "ch11",
   "c11-1",
   "c11-2",
-  "c11-3"
+  "c11-3",
+  "closing"
  ],
  "sections": {
   "s0": {
@@ -78,6 +91,18 @@
    "description": "第 6 章　季節性",
    "start": "ch6"
   },
+  "s7": {
+   "description": "第 7 章　合約和指數",
+   "start": "ch7"
+  },
+  "s8": {
+   "description": "第 8 章　報告",
+   "start": "ch8"
+  },
+  "s9": {
+   "description": "第 9 章　養豬利潤",
+   "start": "ch9"
+  },
   "s10": {
    "description": "第 10 章　事件",
    "start": "ch10"
@@ -85,6 +110,10 @@
   "s11": {
    "description": "第 11 章　誰在交易",
    "start": "ch11"
+  },
+  "s99": {
+   "description": "收尾：把整條鏈串起來",
+   "start": "closing"
   }
  },
  "faces": {

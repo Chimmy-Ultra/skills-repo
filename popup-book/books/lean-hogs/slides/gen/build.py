@@ -15,6 +15,7 @@ ROOT = os.path.dirname(HERE)
 PROJ = f'{ROOT}/project'
 ASSETS = json.load(open(f'{HERE}/assets.json'))
 LONG = 240  # 內文 longer than this uses the 30px body and a wider text column
+XLONG = 295  # longer still: an even wider text column and a 680px visual
 NBSP2 = '  '
 CN_NUM = '〇一二三四五六七八九十'
 
@@ -100,12 +101,33 @@ def content_slide(ch, s):
     paras = [''.join(sent[:-1]), sent[-1]] if len(sent) > 2 else [''.join(sent)]
     ps = ''.join(f'<p class="{"bd end" if i == len(paras) - 1 and len(paras) > 1 else "bd"}">{esc(t)}</p>' for i, t in enumerate(paras))
     long = len(s['body']) > LONG
-    s['vw'] = 740 if long else 800
+    xlong = len(s['body']) > XLONG
+    s['vw'] = 680 if xlong else (740 if long else 800)
     vis = VISUALS[s['id']](s, img)
-    return (f'<section id="{s["id"]}" class="content{" long" if long else ""}">'
+    return (f'<section id="{s["id"]}" class="content{" long" if long else ""}{" xlong" if xlong else ""}">'
             f'<div class="th"><h2 class="ttl">{esc(s["title"])}</h2><hr class="rule"></div>'
             f'<div class="row"><div class="txt">{ps}</div><div class="vis">{vis}</div></div>'
             f'{foot(ch["name"])}{notes(s["terms"])}</section>')
+
+
+CHAIN = [('動物的時鐘', '第 1–2 章'), ('供給的時間差', '第 4 章'), ('週期和季節', '第 5–6 章'),
+         ('合約和指數', '第 3、7 章'), ('報告', '第 8–9 章'), ('誰在交易', '第 10–11 章')]
+
+
+def closing_slide():
+    bw, gap = 240, 44
+    boxes, conns, labs = [], [], []
+    for i, (t, chs) in enumerate(CHAIN):
+        x = i * (bw + gap)
+        boxes.append(f'<div class="bx tone-{"terra" if i in (0, 5) else "paper2"} chainbx" style="left:{x}px;top:0;width:{bw}px;height:130px"><p class="bt c">{t}</p></div>')
+        labs.append(f'<p class="lb c ax" style="left:{x}px;top:146px;width:{bw}px">{chs}</p>')
+        if i < len(CHAIN) - 1:
+            conns.append(f'<x-connector x1="{x + bw}" y1="65" x2="{x + bw + gap}" y2="65" style="color:#8C7F70;border-width:3px"></x-connector>')
+    host = f'<div class="host" style="width:1664px;height:200px">{"".join(boxes + conns + labs)}</div>'
+    sow = img('closing-sow.png')
+    pic = f'<img class="closesow" src="{sow}" alt="母豬帶著三隻小豬">' if sow else ''
+    return (f'<section id="closing" class="closing">{pic}<div class="th"><h2 class="ttl">從一頭豬的一生，讀懂一個價格</h2><hr class="rule"></div>'
+            f'<div class="chainwrap">{host}</div></section>')
 
 
 def main():
@@ -125,6 +147,9 @@ def main():
         slides.append((sid, opener_slide(ch, qs.get(ch['n'], ch['q']))))
         for s in ch['slides']:
             slides.append((s['id'], content_slide(ch, s)))
+    if any(c['n'] == 11 for c in chapters) and all(any(c['n'] == n for c in chapters) for n in range(1, 12)):
+        slides.append(('closing', closing_slide()))
+        sections['s99'] = {'description': '收尾：把整條鏈串起來', 'start': 'closing'}
     keep = {i for i, _ in slides}
     for f in glob.glob(f'{PROJ}/slides/*.html'):
         if os.path.basename(f)[:-5] not in keep:
