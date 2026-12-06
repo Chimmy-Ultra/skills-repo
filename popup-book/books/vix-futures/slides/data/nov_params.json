@@ -1,0 +1,1 @@
+{"half_lives_Q_days": {"fast": 24, "mid": 83, "slow": 503}, "w_wk": 0.377, "w_wk_se": 0.118, "w_hol": 0.624, "w_hol_se": 0.032, "shape_two_turns_pct": {"raw": 9.6, "calendar_fixed": 2.9, "calendar_plus_election_state": 0.7, "outside_election_raw": 4.1, "outside_election_adj": 0.2, "old_data_raw": 7.8, "old_data_adj": 2.5}}

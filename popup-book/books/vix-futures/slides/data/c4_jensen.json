@@ -1,0 +1,1 @@
+{"note": "VIX_T lognormal, E[VIX_T]=20, horizon 0.25y", "rows": [{"vol_of_vol": 0.3, "sqrt_E_X2": 20.23, "exact": 20.0, "second_order": 19.99}, {"vol_of_vol": 0.6, "sqrt_E_X2": 20.92, "exact": 20.0, "second_order": 19.79}, {"vol_of_vol": 1.0, "sqrt_E_X2": 22.66, "exact": 20.0, "second_order": 17.8}, {"vol_of_vol": 1.4, "sqrt_E_X2": 25.55, "exact": 20.0, "second_order": 6.07}]}
