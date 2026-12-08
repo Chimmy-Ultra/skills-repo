@@ -110,6 +110,11 @@ def main(book_dir):
     for k, v in fill.items():
         html = html.replace(k, v)
     out = html.replace('%%APP%%', js)
+    if not out.lstrip().lower().startswith('<!doctype'):
+        out = '<!DOCTYPE html>\n' + out
+    if BOOK.get('search') and 'claude:search' not in out:   # the artifact host's search blurb, right after <title>
+        esc = BOOK['search'].replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
+        out = out.replace('</title>', '</title>\n<meta name="claude:search" content="' + esc + '">', 1)
 
     dist = f'{book_dir}/dist'
     shutil.rmtree(f'{dist}/a', ignore_errors=True); os.makedirs(f'{dist}/a', exist_ok=True)

@@ -1,0 +1,35 @@
+{
+  "title": "會寧男孩",
+  "binding": "left",
+  "lang": "zh-TW",
+  "cjkFont": "Noto Serif TC",
+  "latinFont": "EB Garamond",
+  "aria": "會寧男孩：一個北韓孩子的真實故事，1990–2007。可以用手指翻頁的書。",
+  "loader": "翻開中",
+  "paper": "#ebe1c6",
+  "cover": {
+    "image": "cover",
+    "style": "open",
+    "y": 0.13,
+    "rule": [
+      "#e8c062",
+      "#e8c062",
+      "#e8c062"
+    ],
+    "subtitle": "회령의 소년 · 一個北韓孩子的真實故事，1990–2007",
+    "size": 0.06,
+    "gilt": [
+      "#f3d27a",
+      "#d4a640",
+      "#b8862c",
+      "#e8c062"
+    ],
+    "stroke": "rgba(70,20,10,0.6)",
+    "subColor": "#f1dfb4",
+    "italic": false
+  },
+  "pageJump": true,
+  "hints": false,
+  "accent": "#b3261e",
+  "search": "一本用手指翻頁的中文電子書，講北韓會寧男孩 Joseph Kim 從出生、饑荒、街頭流浪到越過圖們江、來到美國的真實經歷。紅色布面燙金的封面，每章開頭有仿北韓宣傳畫風格的插圖，內頁是偏黃的紙色和紅色線條。也可以叫北韓傳記繪本、翻頁書。"
+}

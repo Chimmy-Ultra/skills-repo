@@ -1,0 +1,67 @@
+{
+ "src": [
+  "../art-src"
+ ],
+ "stock": "#ebe1c6",
+ "items": [
+  {
+   "flat": "p1",
+   "from": "p1",
+   "quality": 86
+  },
+  {
+   "flat": "p2",
+   "from": "p2",
+   "quality": 86
+  },
+  {
+   "flat": "p3",
+   "from": "p3",
+   "quality": 86
+  },
+  {
+   "flat": "p4",
+   "from": "p4",
+   "quality": 86
+  },
+  {
+   "flat": "p5",
+   "from": "p5",
+   "quality": 86
+  },
+  {
+   "flat": "p6",
+   "from": "p6",
+   "quality": 86
+  },
+  {
+   "flat": "p7",
+   "from": "p7",
+   "quality": 86
+  },
+  {
+   "flat": "p8",
+   "from": "p8",
+   "quality": 86
+  },
+  {
+   "flat": "p9",
+   "from": "p9",
+   "quality": 86
+  },
+  {
+   "flat": "p10",
+   "from": "p10",
+   "quality": 86
+  },
+  {
+   "flat": "p-end",
+   "from": "p-end",
+   "quality": 86
+  },
+  {
+   "flat": "cover",
+   "from": "cover"
+  }
+ ]
+}
