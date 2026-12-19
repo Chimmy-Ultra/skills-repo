@@ -89,7 +89,7 @@ const WEIGHT = [
   { name: '出飼養場', m: [18, 22], lb: [1300, 1300] },
 ];
 function weightChart(c, x, yTop, w, h, cur) {
-  const r = c.text({ x, y: yTop, w, size: 0.0175, lh: 1.3, paras: ['墨墨的體重（大約）'], color: INK, weight: 600 });
+  const r = c.text({ x, y: yTop, w, size: 0.0175, lh: 1.3, paras: ['一頭肉牛的體重（大約）'], color: INK, weight: 600 });
   const top = r.y0 - 0.02, x0 = x + 0.07, x1 = x + w - 0.02, base = top - h;
   const X = (m) => x0 + (m / 24) * (x1 - x0), Y = (lb) => base + (lb / 1400) * h;
   [500, 1000].forEach((t) => {
