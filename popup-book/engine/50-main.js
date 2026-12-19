@@ -36,6 +36,7 @@ const deskCanvas = (() => { const c = makeCanvas(512, 512), g = c.getContext('2d
 const deskTex = texFromCanvas(deskCanvas); deskTex.wrapS = deskTex.wrapT = THREE.RepeatWrapping; deskTex.repeat.set(4, 3);
 const desk = new THREE.Mesh(new THREE.PlaneGeometry(8, 6), new THREE.MeshLambertMaterial({ map: deskTex }));
 desk.position.z = -0.0152; desk.receiveShadow = true; scene.add(desk);
+if (BOOK.tilt) { desk.scale.set(2.5, 2.5, 1); deskTex.repeat.set(10, 7.5); }
 const book = new Book(scene);
 book.group.scale.x = MX;                    // left-bound: the right-bound book seen in a mirror
 book.content = new THREE.Group();           // cards and effects, in the reader's coordinates
@@ -56,10 +57,40 @@ function layout() {
   // shift the window by a sub-pixel so the page edges sit exactly on pixel boundaries
   const ex = Wd / 2 - PW * sd, ey = Hd / 2 - 0.5 * sd;
   view.ox = (ex - Math.floor(ex)) / sd; view.oy = -(ey - Math.floor(ey)) / sd;
+  if (TILT) fitTilt();
 }
 function pageK() { return Math.min(view.sd || 1024, 2048); }
+// book.json tilt (degrees, e.g. 24): look at the book from an angle, as a book lying open on a desk, so its thickness
+// and the desk show. Meant for books read on a computer; without it the page plane maps exactly onto the screen.
+const TILT = BOOK.tilt ? (BOOK.tilt * Math.PI) / 180 : 0;
+const TILT_FOV = 26;
+const tiltView = { D: 3, ty: 0 };
+function tiltEye(D, th, ph) { return V3(D * Math.sin(th) * Math.sin(ph), -D * Math.sin(th) * Math.cos(ph), D * Math.cos(th)); }
+// the camera distance at which the open spread (and its page blocks) fills the screen, leaving room for the HUD
+function fitTilt() {
+  const w = innerWidth, h = innerHeight, cam = new THREE.PerspectiveCamera(TILT_FOV, w / h, 0.05, 20), v = V3();
+  const corners = [];
+  for (const x of [-PW - 0.012, PW + 0.012]) for (const y of [-0.506, 0.506]) for (const z of [0, -0.016]) corners.push([x, y, z]);
+  const fits = (D) => {
+    cam.position.copy(tiltEye(D, TILT, 0)); cam.up.set(0, 1, 0); cam.lookAt(0, tiltView.ty, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    let ok = true;
+    for (const c of corners) { v.set(...c).project(cam); if (Math.abs(v.x) > 0.96 || v.y > 0.93 || v.y < -0.86) ok = false; }
+    return ok;
+  };
+  let lo = 0.8, hi = 12;
+  for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (fits(m)) hi = m; else lo = m; }
+  tiltView.D = hi;
+}
 const eye = V3();
 function updateCamera(now) {
+  if (TILT) {
+    let th = TILT, ph = 0;
+    if (!TEST && !REDUCED) { th += 0.008 * Math.sin(now * 0.43) + 0.004 * Math.sin(now * 0.17 + 1); ph = 0.016 * Math.sin(now * 0.29 + 0.6) + 0.006 * Math.sin(now * 0.11); }
+    camera.fov = TILT_FOV; camera.aspect = innerWidth / innerHeight; camera.near = 0.05; camera.far = 20;
+    camera.position.copy(tiltEye(tiltView.D, th, ph)); camera.up.set(0, 1, 0); camera.lookAt(0, tiltView.ty, 0);
+    camera.updateMatrixWorld(); camera.updateProjectionMatrix();
+    return;
+  }
   let th = EYE.th, ph = 0;
   if (!TEST && !REDUCED) { th += 0.016 * Math.sin(now * 0.43) + 0.008 * Math.sin(now * 0.17 + 1); ph = 0.03 * Math.sin(now * 0.29 + 0.6) + 0.012 * Math.sin(now * 0.11); }
   eye.set(EYE.D * Math.sin(th) * Math.sin(ph), -EYE.D * Math.sin(th) * Math.cos(ph), EYE.D * Math.cos(th));
@@ -399,6 +430,12 @@ const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 // coordinates, which a left-bound book mirrors: engine x = MX * reader x.
 function toReader(ev) {
   const r = renderer.domElement.getBoundingClientRect();
+  if (TILT) {
+    ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const o = ray.ray.origin, d = ray.ray.direction, t = -o.z / d.z;
+    return [o.x + t * d.x - book.group.position.x, o.y + t * d.y];
+  }
   const x = ((ev.clientX - r.left) / r.width * 2 - 1) * view.hw + view.ox, y = (1 - (ev.clientY - r.top) / r.height * 2) * view.hh + view.oy;
   return [x - book.group.position.x, y];
 }
@@ -505,6 +542,7 @@ renderer.domElement.addEventListener('pointerdown', hideGloss);
 // reader coordinates on the open page -> CSS pixels (the page plane maps exactly onto the screen at rest)
 function readerToScreen(x, y) {
   const r = renderer.domElement.getBoundingClientRect();
+  if (TILT) { const v = V3(x + book.group.position.x, y, 0).project(camera); return [(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]; }
   const X = x + book.group.position.x;
   return [((X - view.ox) / view.hw + 1) / 2 * r.width, (1 - (y - view.oy) / view.hh) / 2 * r.height];
 }

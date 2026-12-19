@@ -106,7 +106,7 @@ class PageArt {
     this.w = w; this.h = h;
     this.rest = [makeCanvas(w, h), makeCanvas(w, h)];
     this.fold = flat ? this.rest : [makeCanvas(w, h), makeCanvas(w, h)];
-    this.restTex = this.rest.map((c) => texFromCanvas(c, { mip: false }));   // shown 1:1 at rest: no mip blending
+    this.restTex = this.rest.map((c) => texFromCanvas(c, { mip: !!BOOK.tilt }));   // shown 1:1 at rest: no mip blending (a tilted book is seen at a slant: mipmaps)
     this.foldTex = this.fold.map((c) => texFromCanvas(c));
     this.foldKey = '';
     this.drawn = false;
