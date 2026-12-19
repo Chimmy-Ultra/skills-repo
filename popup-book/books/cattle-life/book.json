@@ -1,0 +1,42 @@
+{
+  "title": "一頭牛的一生",
+  "binding": "left",
+  "lang": "zh-TW",
+  "cjkFont": "Noto Serif TC",
+  "latinFont": "EB Garamond",
+  "pageW": 0.8,
+  "aria": "一頭牛的一生：跟著一頭小牛從牧場走到期貨合約。電腦版翻頁書（demo）。",
+  "loader": "趕牛中",
+  "paper": "#efe8d8",
+  "accent": "#9b3b2a",
+  "termColor": "#2d5f73",
+  "cover": {
+    "image": "cover",
+    "style": "open",
+    "y": 0.1,
+    "size": 0.07,
+    "rule": [
+      "#9b3b2a",
+      "#c9a45a",
+      "#2d5f73"
+    ],
+    "subtitle": "從牧場走到期貨合約",
+    "italic": false,
+    "subColor": "#2a2119",
+    "gilt": [
+      "#f4e3b8",
+      "#e2c27a",
+      "#c99a45",
+      "#f0d9a0"
+    ],
+    "stroke": "rgba(42,28,12,0.75)"
+  },
+  "ui": {
+    "open": "按 → 或把封面往左拖，翻開這本書",
+    "next": "按 → 或把右頁往左拖，翻到下一頁",
+    "close": "按 → 或把右頁往左拖，闔上書",
+    "reopen": "按 ← 或把封底往右拖，回到書裡"
+  },
+  "pageJump": true,
+  "search": "一本用手指或方向鍵翻頁的電腦版繪本（demo），跟著一頭小牛從牧場出生、拍賣場、飼養場一路走到活牛期貨和架子牛期貨。水彩跨頁插畫，每頁底下有小牛一生的旅程條，畫底線的名詞把滑鼠移上去會跳出解釋。"
+}

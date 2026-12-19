@@ -28,7 +28,7 @@ const camera = new THREE.PerspectiveCamera();
 const amb = new THREE.AmbientLight('#ffffff', 1);
 const sun = new THREE.DirectionalLight('#ffffff', 1);
 sun.castShadow = true;
-Object.assign(sun.shadow.camera, { left: -1.08, right: 1.08, top: 0.66, bottom: -0.66, near: 0.5, far: 9 });
+Object.assign(sun.shadow.camera, { left: -(PW + 0.41), right: PW + 0.41, top: 0.66, bottom: -0.66, near: 0.5, far: 9 });
 sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.0015; sun.shadow.radius = 3;
 scene.add(amb, sun, sun.target);
 // desk under the book
@@ -469,12 +469,51 @@ function endPointer(ev, cancel) {
 renderer.domElement.addEventListener('pointerup', (ev) => endPointer(ev, false));
 for (const t of ['selectstart', 'dragstart']) renderer.domElement.addEventListener(t, (ev) => ev.preventDefault());
 renderer.domElement.addEventListener('pointercancel', (ev) => endPointer(ev, true));
+// ---------- glossary: a mouse resting on a term ({{...|key}}) shows its entry from GLOSSARY (spreads) or BOOK.glossary ----------
+const GLOSS = (typeof GLOSSARY !== 'undefined' ? GLOSSARY : BOOK.glossary) || {};
+const glossEl = document.getElementById('gloss');
+let glossKey = null;
+function hideGloss() { if (glossKey !== null) { glossKey = null; glossEl.hidden = true; renderer.domElement.style.cursor = ''; } }
+function termAt(ev) {
+  if (ptr.id !== null || S.mode !== 'rest' || S.turn || !isOpen(S.P)) return null;
+  const a = arts[S.P - 1]; if (!a || !a.terms) return null;
+  const [x, y] = toReader(ev);
+  return a.terms.find((t) => x >= t.x0 && x <= t.x1 && y >= t.y0 && y <= t.y1) || null;
+}
+renderer.domElement.addEventListener('pointermove', (ev) => {
+  if (ev.pointerType !== 'mouse') return;
+  const t = termAt(ev), e = t && GLOSS[t.key];
+  if (!e) { hideGloss(); return; }
+  if (glossKey !== t.key) {
+    glossKey = t.key;
+    glossEl.innerHTML = '';
+    const h = document.createElement('b'); h.textContent = e.t || t.key; glossEl.appendChild(h);
+    if (e.en) { const s = document.createElement('i'); s.textContent = e.en; glossEl.appendChild(s); }
+    const p = document.createElement('p'); p.textContent = e.d; glossEl.appendChild(p);
+    glossEl.hidden = false; renderer.domElement.style.cursor = 'help';
+  }
+  // place the card next to the word, inside the screen
+  const r = renderer.domElement.getBoundingClientRect(), [sx0, sy0] = readerToScreen(t.x0, t.y0), [sx1] = readerToScreen(t.x1, t.y0);
+  const w = glossEl.offsetWidth, h = glossEl.offsetHeight;
+  let left = clamp((sx0 + sx1) / 2 - w / 2, 8, r.width - w - 8), top = sy0 + 10;
+  if (top + h > r.height - 8) top = readerToScreen(t.x0, t.y1)[1] - h - 10;
+  glossEl.style.left = left + 'px'; glossEl.style.top = top + 'px';
+});
+renderer.domElement.addEventListener('pointerleave', hideGloss);
+renderer.domElement.addEventListener('pointerdown', hideGloss);
+// reader coordinates on the open page -> CSS pixels (the page plane maps exactly onto the screen at rest)
+function readerToScreen(x, y) {
+  const r = renderer.domElement.getBoundingClientRect();
+  const X = x + book.group.position.x;
+  return [((X - view.ox) / view.hw + 1) / 2 * r.width, (1 - (y - view.oy) / view.hh) / 2 * r.height];
+}
 addEventListener('keydown', (ev) => {
   if (ev.target && ev.target.tagName === 'INPUT') return;   // typing in the page box does not turn pages
   const fwd = LEFT ? 'ArrowRight' : 'ArrowLeft', back = LEFT ? 'ArrowLeft' : 'ArrowRight';
   if (ev.key === fwd || ev.key === ' ' || ev.key === 'PageDown') { ev.preventDefault(); ensureAudio(); goNext(); }
   if (ev.key === back || ev.key === 'PageUp') { ev.preventDefault(); ensureAudio(); goPrev(); }
   if (ev.key === 'f' || ev.key === 'F') toggleFullscreen();
+  hideGloss();
 });
 
 // ---------- HUD ----------
@@ -645,6 +684,7 @@ updateOrient();
 // test hooks
 window.__app = {
   jump, frame: (dt = 0.016, n = 1) => { for (let i = 0; i < n; i++) frame(dt, i < n - 1); renderer.shadowMap.needsUpdate = true; frame(0); },
+  terms: (n) => (arts[n - 1] && arts[n - 1].terms) || [],   // glossary word boxes of spread n (reader coordinates)
   info: () => ({ drawn: arts.filter((a) => a && a.drawn).length, P: S.P, mode: S.mode, k: view.k, dpr: renderer.getPixelRatio(), calls: renderer.info.render.calls, tris: renderer.info.render.triangles }),
   turnAt(dir, t, beta = 0) { // freeze a mid-turn frame
     startTurn(dir, { x0: 0, y0: 0 }); const T = S.turn; T.beta = beta;

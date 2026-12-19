@@ -8,7 +8,9 @@ import * as THREE from 'three';
 //   ATLAS   named lists of boxes inside one image (e.g. scattered leaves) {name: [[x, y, w, h], ...]}
 
 // ---------- constants ----------
-const PW = 2 / 3;                 // page width (page height = 1); a spread is 2*PW x 1, spine at x = 0
+// page width (page height = 1); a spread is 2*PW x 1, spine at x = 0. book.json pageW widens the page for books
+// read on a computer (0.8 = a 16:10 spread); the default 2/3 is a 4:3 spread for a phone held sideways.
+const PW = BOOK.pageW || 2 / 3;
 const TEST = window.__TEST__ || null;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // right-bound (vertical Chinese text, pages turn left-to-right) or left-bound (horizontal text, pages turn right-to-left).
@@ -21,6 +23,7 @@ const STOCK = BOOK.stock || '#f2ead8';      // card stock (back of the die-cut p
 const PAPER = BOOK.paper || '#efe5cf';      // page paper
 const INK = BOOK.ink || '#2a2119';
 const VERMIL = BOOK.accent || '#a83f2c';
+const TERM = BOOK.termColor || '#2d5f73';   // glossary terms ({{...|key}}) are printed in this colour
 const FONT = BOOK.cjkFont ? 'BodyCJK' : 'HWXing';   // book.json cjkFont (e.g. 'Noto Serif TC') or 王漢宗中行書; embedded by the build
 const LATIN = BOOK.latinFont || null;        // e.g. 'EB Garamond' for English or physics books
 const fontStack = () => (LATIN ? `"${LATIN}", ${FONT}, "Kaiti TC", serif` : `${FONT}, "Kaiti TC", serif`);
@@ -129,6 +132,15 @@ function tokenize(text) {
   const out = []; let acc = false, word = '';
   const push = (t) => { if (t) out.push({ t, acc }); };
   for (let i = 0; i < text.length; i++) {
+    if (text.startsWith('{{', i)) {   // {{shown words|key}}: a glossary term, underlined; a mouse over it shows GLOSSARY[key]
+      const j = text.indexOf('}}', i), bar = text.indexOf('|', i);
+      if (j > i && bar > i && bar < j) {
+        push(word); word = '';
+        const key = text.slice(bar + 1, j);
+        for (const tk of tokenize(text.slice(i + 2, bar))) out.push({ ...tk, acc: tk.acc || acc, term: key });
+        i = j + 1; continue;
+      }
+    }
     if (text.startsWith('[[', i)) { push(word); word = ''; acc = true; i++; continue; }
     if (text.startsWith(']]', i)) { push(word); word = ''; acc = false; i++; continue; }
     if (text[i] === '$') { const j = text.indexOf('$', i + 1); if (j > i) { push(word); word = ''; out.push({ t: '', tex: text.slice(i + 1, j), acc }); i = j; continue; } }
@@ -167,7 +179,7 @@ function drawHText(g, T, k, b) {
   g.textBaseline = 'middle'; g.textAlign = 'left';
   const lines = layoutHText(g, k, b), baseOff = g.measureText('H').actualBoundingBoxDescent || px * 0.3;
   let y = b.y, maxw = 0;
-  const parts = [];
+  const parts = [], terms = [];
   for (const L of lines) {
     const [X0, Y] = T(b.x, y - lh / 2);
     const lw = L.toks.reduce((a, t) => a + t.w, 0); maxw = Math.max(maxw, lw);
@@ -176,13 +188,21 @@ function drawHText(g, T, k, b) {
     for (const t of L.toks) {
       if (b.halo) { g.lineJoin = 'round'; g.strokeStyle = b.halo; g.lineWidth = px * 0.3; g.strokeText(t.t, X, Y); }
       if (t.tex != null) { const e = inlineEq(t.tex, b); if (e) g.drawImage(e.img, X, Y + baseOff - (e.h - e.d) * px, e.w * px, e.h * px); X += t.w; continue; }
-      g.fillStyle = t.acc ? (b.accent || VERMIL) : (b.color || INK); g.fillText(t.t, X, Y); X += t.w;
+      if (t.term) {   // glossary term: its own colour, a dotted underline, and a box for the hover lookup
+        const tw = t.t.trimEnd() === t.t ? t.w : g.measureText(t.t.trimEnd()).width, uy = Y + px * 0.62;
+        g.save(); g.strokeStyle = hexA(TERM, 0.75); g.lineWidth = Math.max(1, px * 0.06); g.setLineDash([px * 0.1, px * 0.12]);
+        g.beginPath(); g.moveTo(X, uy); g.lineTo(X + tw, uy); g.stroke(); g.restore();
+        const last = terms[terms.length - 1], x0 = X / k - PW, x1 = (X + tw) / k - PW, y0 = y - lh / 2 - b.size * 0.62, y1 = y - lh / 2 + b.size * 0.62;
+        if (last && last.key === t.term && Math.abs(last.y0 - y0) < 1e-6 && x0 - last.x1 < b.size * 0.5) last.x1 = x1;
+        else terms.push({ key: t.term, x0, x1, y0, y1 });
+      }
+      g.fillStyle = t.term ? TERM : t.acc ? (b.accent || VERMIL) : (b.color || INK); g.fillText(t.t, X, Y); X += t.w;
     }
     y -= lh + (L.end ? pg : 0);
   }
   g.restore();
   const w = maxw / k, x0 = b.align === 'center' ? b.x - w / 2 : b.align === 'right' ? b.x - w : b.x;
-  return { x0, x1: x0 + w, y0: y + pg, y1: b.y, parts };
+  return { x0, x1: x0 + w, y0: y + pg, y1: b.y, parts, terms };
 }
 
 // ---------- equations (TeX, typeset by MathJax into SVG before the pages are printed) ----------

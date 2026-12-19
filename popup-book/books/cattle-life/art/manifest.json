@@ -1,0 +1,6 @@
+{"src": ["../art-src"], "items": [
+  {"flat": "cover", "from": "cover", "quality": 90},
+  {"flat": "birth", "from": "birth", "quality": 90},
+  {"flat": "auction", "from": "auction", "quality": 90},
+  {"flat": "feedlot", "from": "feedlot", "quality": 90}
+]}

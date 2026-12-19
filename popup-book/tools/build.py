@@ -106,6 +106,7 @@ def main(book_dir):
     ui_font = (f'"{latin}", ' if latin else '') + f'"{fam}", "Kaiti TC", "STKaiti", serif'
     fill = {'%%FONTS%%': '\n'.join(css), '%%UIFONT%%': ui_font, '%%TITLE%%': BOOK['title'],
             '%%ARIA%%': BOOK.get('aria', BOOK['title'] + '：可以用手指翻頁的立體書'),
+            '%%SEARCH%%': BOOK.get('search', BOOK.get('aria', BOOK['title'])).replace('"', '&quot;'),
             '%%LOADER%%': BOOK.get('loader', '研墨中'), '%%TURNHINT%%': BOOK.get('turnHint', '橫拿手機，書會更大')}
     for k, v in fill.items():
         html = html.replace(k, v)

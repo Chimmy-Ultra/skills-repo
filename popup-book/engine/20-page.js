@@ -74,8 +74,8 @@ function planCtx(g, k) {
     return b;
   };
   // printed text is recorded (rects, plan coordinates) so the audit can tell when a card hides it
-  const rects = [];
-  const note = (r, kind, text) => { if (r) for (const q of r.parts || [r]) rects.push({ x0: q.x0, x1: q.x1, y0: q.y0, y1: q.y1, kind, text }); return r; };
+  const rects = [], terms = [];   // terms: boxes of glossary words ({{...|key}}), for the mouse-over lookup
+  const note = (r, kind, text) => { if (r) { for (const q of r.parts || [r]) rects.push({ x0: q.x0, x1: q.x1, y0: q.y0, y1: q.y1, kind, text }); if (r.terms) terms.push(...r.terms); } return r; };
   // label: a short vertical label, its column centred on x; hlabel: horizontal, centred on (x, y)
   const label = (text, x, y, size = 0.0245, color = INK) => note(drawVText(g, T, k, { x: x + size * 0.9, y, size, cols: [text], color, halo: hexA(PAPER, 0.92), gap: 1.8 }), 'label', text);
   const hlabel = (text, x, y, size = 0.0245, color = INK) => note(drawHText(g, T, k, { x, y: y + size * 0.78, w: 2, size, lh: 1.56, paras: [text], color, align: 'center', halo: hexA(PAPER, 0.92) }), 'label', text);
@@ -95,7 +95,7 @@ function planCtx(g, k) {
     const r = drawBlock(g, T, k, b); if (r) last = r;
     return note(r, 'text', b.cols ? b.cols.join('') : b.paras ? b.paras.join(' ') : b.eq || '');
   };
-  return { g, k, T, L, path, band, line, fill, water, road, label, hlabel, wash, img, rnd, rects, text };
+  return { g, k, T, L, path, band, line, fill, water, road, label, hlabel, wash, img, rnd, rects, terms, text };
 }
 
 class PageArt {
@@ -132,11 +132,11 @@ class PageArt {
     const ctx = planCtx(g, k);
     this.spread.plan && this.spread.plan(ctx);
     for (const t of this.spread.texts || []) ctx.text(t);
-    this.rects = ctx.rects;
-    // frame (版框) on each page
-    const fm = 0.03;
+    this.rects = ctx.rects; this.terms = ctx.terms;
+    // frame (版框) on each page; a spread with frame: false (a painting printed to the edge) has none
+    const fm = this.spread.frame === false ? null : 0.03;
     g.strokeStyle = BOOK.frame || 'rgba(42,33,25,0.78)';   // book.json "frame": the colour of the page frame
-    for (const side of [-1, 1]) {
+    for (const side of fm == null ? [] : [-1, 1]) {
       const xa = side < 0 ? -PW + fm : fm * 0.55, xb = side < 0 ? -fm * 0.55 : PW - fm;
       const [X0, Y0] = ctx.T(xa, 0.5 - fm), [X1, Y1] = ctx.T(xb, -0.5 + fm);
       g.lineWidth = 0.0036 * k; g.strokeRect(X0, Y0, X1 - X0, Y1 - Y0);
