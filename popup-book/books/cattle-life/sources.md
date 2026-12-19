@@ -20,6 +20,20 @@
 - 指數每天計算：CME Group, *Understanding the CME Feeder Cattle Index*
 - 實物交割：多方收牛、空方交牛：CME Group slides, USDA AMS CCTC Fall 2020
 
+## 中文譯名（2026-12-20 查）
+| 英文 | 書裡用的中文 | 出處 |
+|---|---|---|
+| Live Cattle futures | 活牛期貨 | CME 繁體中文官網農產品頁（「活牛、育肥牛和瘦肉豬的期貨和選擇權」）；經濟日報 |
+| Feeder Cattle futures | 育肥牛期貨 | CME 繁體中文官網同一頁；鉅亨網「芝加哥育肥牛(Feeder Cattle)」。原本寫的「架子牛」是中國的畜牧用語，不是 CME 的譯名 |
+| CME Feeder Cattle Index | CME 育肥牛指數 | 指數沒有官方中文名，照 CME 的「育肥牛」組出來 |
+| cash settlement | 現金結算 | 臺灣期貨交易所〈期貨專有名詞〉第 39 條 |
+| physical delivery | 實物交割 | 期交所〈期貨專有名詞〉第 149 條 |
+| feedlot | 飼養場 | FAO AGROVOC 農業詞庫中文譯名（简体「饲养场」） |
+| steer | 閹牛 | 農業部畜產試驗所的用法（「乳公閹牛」） |
+| cow-calf operation | 母牛繁殖場 | 沒有官方譯名；自譯，參考日本 ALIC 的「繁殖農家」 |
+| stocker / backgrounder | 育成業者 | 沒有官方譯名；自譯，參考 ALIC 的「育成農家」 |
+| auction market | 拍賣場 | 一般用語 |
+
 ## 計算
 - 40,000 ÷ 1,300 = 30.8 → 約 31 頭；50,000 ÷ 800 = 62.5 → 約 62 頭
 - 60–100 磅 × 0.4536 = 27–45 公斤

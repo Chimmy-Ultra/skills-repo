@@ -490,6 +490,7 @@ renderer.domElement.addEventListener('pointermove', (ev) => {
     const h = document.createElement('b'); h.textContent = e.t || t.key; glossEl.appendChild(h);
     if (e.en) { const s = document.createElement('i'); s.textContent = e.en; glossEl.appendChild(s); }
     const p = document.createElement('p'); p.textContent = e.d; glossEl.appendChild(p);
+    if (e.src) { const q = document.createElement('small'); q.textContent = '譯名：' + e.src; glossEl.appendChild(q); }
     glossEl.hidden = false; renderer.domElement.style.cursor = 'help';
   }
   // place the card next to the word, inside the screen

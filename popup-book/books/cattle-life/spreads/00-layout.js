@@ -7,6 +7,7 @@ const SZ = { body: 0.0218, lh: 1.72, h1: 0.048, kicker: 0.0172, note: 0.0172, ca
 
 // the stations of the calf's life, in order (journey bar)
 const STATIONS = ['出生', '斷奶・拍賣', '吃草長大', '飼養場', '屠宰場', '變成牛肉'];
+const STATIONS_EN = ['birth', 'weaning & auction', 'stocker', 'feedlot', 'packer', 'beef'];
 const STATION_X = [-0.64, -0.39, -0.14, 0.14, 0.39, 0.64];
 const JOURNEY_Y = -0.378;   // above the screen's hint pill and page dots
 
@@ -22,7 +23,8 @@ function journey(c, cur, detail) {
     c.fill(ring, i <= cur ? ACC : '#efe8d8');
     c.line([...ring, ring[0]], i <= cur ? ACC : 'rgba(42,33,25,0.45)', 0.0014);
     if (i === cur) { const r2 = r + 0.006, rr = Array.from({ length: n + 1 }, (_, k) => [x + r2 * Math.cos((2 * Math.PI * k) / n), y + r2 * Math.sin((2 * Math.PI * k) / n)]); c.line(rr, ACC, 0.0012); }
-    c.text({ x, y: y - 0.018, w: 0.24, size: 0.0158, lh: 1.3, align: 'center', paras: [STATIONS[i]], color: i === cur ? ACC : SOFT, weight: i === cur ? 600 : 400 });
+    c.text({ x, y: y - 0.016, w: 0.24, size: 0.0158, lh: 1.3, align: 'center', paras: [STATIONS[i]], color: i === cur ? ACC : SOFT, weight: i === cur ? 600 : 400 });
+    c.text({ x, y: y - 0.037, w: 0.24, size: 0.0128, lh: 1.2, align: 'center', paras: [STATIONS_EN[i]], color: i === cur ? ACC : '#8a7a68' });
   });
   c.text({ x: STATION_X[cur], y: y + 0.042, w: 0.3, size: 0.0158, lh: 1.3, align: 'center', paras: [detail], color: ACC });
 }
@@ -122,14 +124,14 @@ function spread({ key, title, images = [], frame = true, plan }) {
 
 // ---------- glossary (a mouse over an underlined word shows its entry) ----------
 const GLOSSARY = {
-  cowcalf: { t: '母牛犢牛場', en: 'cow-calf operation', d: '養一群母牛、每年賣小牛的牧場。母牛和小牛主要吃牧草和乾草，很少吃穀物。小牛 6 到 8 個月大斷奶，通常這時就賣掉，這是牛一生的第一站。' },
-  steer: { t: '閹公牛', en: 'steer', d: '去勢過的公牛。肉牛裡的公小牛通常在斷奶前後去勢，之後一路養到上市體重。' },
-  auction: { t: '拍賣場', en: 'auction market / sale barn', d: '牛的拍賣市場。賣家把牛送來，牛被趕進場子裡，拍賣員喊價，看台上的買家出價，價高的人買走。' },
-  stocker: { t: '放牧育成業者', en: 'stocker / backgrounder', d: '買下剛斷奶的小牛，放在牧草地或冬天的麥田草場上吃草增重，通常養到 12 到 16 個月大，再賣給飼養場。' },
-  fci: { t: 'CME 架子牛指數', en: 'CME Feeder Cattle Index', d: 'CME 用美國農業部（USDA）公布的拍賣成交資料，算出 12 個主要州架子牛的加權平均價格，每天更新。架子牛期貨到期時，就用這個指數來結算。' },
-  feedlot: { t: '飼養場', en: 'feedlot', d: '把牛養在圍欄裡、由卡車把飼料送到槽邊的地方。牛在屠宰前通常在這裡待四到六個月，吃玉米等穀物快速長肉。' },
-  gf: { t: '架子牛期貨', en: 'Feeder Cattle futures（代號 GF）', d: 'CME 的架子牛期貨。一口 50,000 磅，到期不交牛，用 CME 架子牛指數現金結算。飼養場可以先買進它，鎖住之後買小牛的成本。' },
-  le: { t: '活牛期貨', en: 'Live Cattle futures（代號 LE）', d: 'CME 的活牛期貨。一口 40,000 磅，到期要交真的活牛。飼養場可以先賣出它，鎖住牛養肥以後的賣價。' },
-  cash: { t: '現金結算', en: 'cash settlement', d: '合約到期時不交貨，照最後的結算價，把買賣雙方的差額用現金付清。' },
-  phys: { t: '實物交割', en: 'physical delivery', d: '合約到期時，賣方要把符合規格的活牛送到交割地點，買方要收牛。實際上大部分交易人會在到期前先平倉。' },
+  cowcalf: { t: '母牛繁殖場', en: 'cow-calf operation', src: '中文沒有官方譯名；本書自譯，參考日本農畜產業振興機構（ALIC）的「繁殖農家」', d: '養一群母牛、每年賣小牛的牧場。母牛和小牛主要吃牧草和乾草，很少吃穀物。小牛 6 到 8 個月大斷奶，通常這時就賣掉，這是牛一生的第一站。' },
+  steer: { t: '閹牛', en: 'steer', src: '農業部畜產試驗所的用法（例如「乳公閹牛」）', d: '去勢過的公牛。肉牛裡的公小牛通常在斷奶前後去勢，之後一路養到上市體重。' },
+  auction: { t: '拍賣場', en: 'auction market / sale barn', src: '一般用語', d: '牛的拍賣市場。賣家把牛送來，牛被趕進場子裡，拍賣員喊價，看台上的買家出價，價高的人買走。' },
+  stocker: { t: '育成業者', en: 'stocker / backgrounder', src: '中文沒有官方譯名；本書自譯，參考 ALIC 的「育成農家」', d: '買下剛斷奶的小牛，放在牧草地或冬天的麥田草場上吃草增重，通常養到 12 到 16 個月大，再賣給飼養場。' },
+  fci: { t: 'CME 育肥牛指數', en: 'CME Feeder Cattle Index', src: '「育肥牛」是 CME 繁體中文官網對 Feeder Cattle 的譯名；指數本身沒有官方中文名', d: 'CME 用美國農業部（USDA）公布的拍賣成交資料，算出 12 個主要州育肥牛的加權平均價格，每天更新。育肥牛期貨到期時，就用這個指數來結算。' },
+  feedlot: { t: '飼養場', en: 'feedlot', src: '聯合國糧農組織 AGROVOC 農業詞庫的中文譯名', d: '把牛養在圍欄裡、由卡車把飼料送到槽邊的地方。牛在屠宰前通常在這裡待四到六個月，吃玉米等穀物快速長肉。' },
+  gf: { t: '育肥牛期貨', en: 'Feeder Cattle futures（代號 GF）', src: 'CME 繁體中文官網；鉅亨網也寫「育肥牛」', d: 'CME 的育肥牛期貨。一口 50,000 磅，到期不交牛，用 CME 育肥牛指數現金結算。飼養場可以先買進它，鎖住之後買小牛的成本。' },
+  le: { t: '活牛期貨', en: 'Live Cattle futures（代號 LE）', src: 'CME 繁體中文官網；經濟日報也用「活牛期貨」', d: 'CME 的活牛期貨。一口 40,000 磅，到期要交真的活牛。飼養場可以先賣出它，鎖住牛養肥以後的賣價。' },
+  cash: { t: '現金結算', en: 'cash settlement', src: '臺灣期貨交易所〈期貨專有名詞〉第 39 條', d: '合約到期時不交貨，照最後的結算價，把買賣雙方的差額用現金付清。' },
+  phys: { t: '實物交割', en: 'physical delivery', src: '臺灣期貨交易所〈期貨專有名詞〉第 149 條', d: '合約到期時，賣方要把符合規格的活牛送到交割地點，買方要收牛。實際上大部分交易人會在到期前先平倉。' },
 };
